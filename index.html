@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="امتحان وبنك أسئلة تفاعلي شامل (214 سؤال) لمادة طرق ومناهج البحث العلمي — مع تبديل تلقائي للأسئلة المتقنة، محاكاة امتحان 85 درجة، وملخص شامل." />
+  <meta property="og:title" content="الامتحان التفاعلي الشامل — طرق ومناهج البحث العلمي" />
+  <meta property="og:description" content="214 سؤال + محاكاة امتحان كامل + ملخص وجداول مرجعية + مدرّب مسائل عينات." />
+  <title>بنك الأسئلة والامتحان التفاعلي الشامل — طرق ومناهج البحث العلمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f4f6fb;
+      --card: #ffffff;
+      --border: #dfe4ee;
+      --foreground: #141926;
+      --muted-foreground: #5b6476;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --accent: #edf2ff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    html.dark {
+      --background: #0f131c;
+      --card: #161c29;
+      --border: #2a3347;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1120;
+      --accent: #1e293b;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+    }
+    body { font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+    * { box-sizing: border-box; }
+    body { font-variant-numeric: tabular-nums; line-height: 1.65; }
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--accent);
+    }
+    .opt-correct {
+      border-color: var(--success) !important;
+      background: color-mix(in srgb, var(--success) 16%, var(--card)) !important;
+    }
+    .opt-wrong {
+      border-color: var(--error) !important;
+      background: color-mix(in srgb, var(--error) 16%, var(--card)) !important;
+    }
+    .badge-ok {
+      background: color-mix(in srgb, var(--success) 18%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 40%, transparent);
+    }
+    .badge-warn {
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    .badge-err {
+      background: color-mix(in srgb, var(--error) 18%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+    }
+    .badge-info {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeSlide 0.22s ease-out; }
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-info">د. تقى محروس &bull; د. حميدة عبد السميع</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-warn" id="totalCountBadge">جاري التحميل...</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">بنك الأسئلة والامتحان التفاعلي الشامل — طرق ومناهج البحث</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            تغطية كاملة لكل ملفات المنهج: المحاضرة الأولى + المجتمع والعينات (<code>3.pptx</code>) + الكمي والكيفي والأخطاء (<code>4.pptx</code>) + كتابة خطة البحث (16 محورًا) + خارطة الطريق.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="themeToggleBtn" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition">
+            🌙 الوضع الليلي
+          </button>
+          <button id="resetProgressBtn" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--error)] hover:border-[var(--error)] transition">
+            تصفير التقدم
+          </button>
+        </div>
+      </div>
+
+      <!-- Mastery Stats Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[var(--border)]">
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+          <div class="text-xs text-[var(--muted-foreground)]">أسئلة مُتقَنة (اتبدّلت)</div>
+          <div class="text-lg font-bold mt-0.5" id="statMastered">0 / 0</div>
+        </div>
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+          <div class="text-xs text-[var(--muted-foreground)]">نسبة الإتقان الكلية</div>
+          <div class="text-lg font-bold mt-0.5" id="statPct">0%</div>
+        </div>
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+          <div class="text-xs text-[var(--muted-foreground)]">تحتاج إعادة (أخطأت فيها)</div>
+          <div class="text-lg font-bold mt-0.5" id="statWrong">0</div>
+        </div>
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+          <div class="text-xs text-[var(--muted-foreground)]">سلسلة الصح المتتالي</div>
+          <div class="text-lg font-bold mt-0.5" id="statStreak">0 🔥</div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+        <div id="overallProgressBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex gap-2 overflow-x-auto no-scrollbar pt-1" role="tablist">
+        <button data-tab="practice" data-active="true" class="tab-btn whitespace-nowrap text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] transition">
+          🎯 التدريب الذكي (تبديل تلقائي)
+        </button>
+        <button data-tab="mock" class="tab-btn whitespace-nowrap text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] transition">
+          📝 امتحان محاكاة كامل (85 درجة)
+        </button>
+        <button data-tab="bank" class="tab-btn whitespace-nowrap text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] transition">
+          🗂️ تصفح البنك والمراجعة
+        </button>
+        <button data-tab="guide" class="tab-btn whitespace-nowrap text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] transition">
+          📚 الملخص الشامل للمادة
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: ADAPTIVE PRACTICE -->
+    <section id="tab-practice" class="space-y-4">
+      <!-- Compact Filters -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">اختار المحور والنوع (أي سؤال تجاوبه صح يتشال من الدورة ويتبدل بسؤال جديد!)</div>
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer select-none px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <input type="checkbox" id="highYieldToggle" class="accent-[var(--primary)]" />
+            🔥 وضع الامتحان (المتكرر والمهم فقط)
+          </label>
+        </div>
+
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="topicFilters">
+          <button data-topic="all" data-active="true" class="pill-btn whitespace-nowrap text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] transition">الكل</button>
+          <button data-topic="lec1" class="pill-btn whitespace-nowrap text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] transition">المحاضرة 1 (الأساسيات والمناهج)</button>
+          <button data-topic="samples" class="pill-btn whitespace-nowrap text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] transition">المجتمع والعينات (3.pptx)</button>
+          <button data-topic="quant_qual" class="pill-btn whitespace-nowrap text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] transition">الكمي والكيفي والأخطاء (4.pptx)</button>
+          <button data-topic="proposal" class="pill-btn whitespace-nowrap text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] transition">كتابة خطة البحث (16 محورًا)</button>
+          <button data-topic="roadmap" class="pill-btn whitespace-nowrap text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] transition">خارطة الطريق</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar" id="typeFilters">
+            <button data-type="all" data-active="true" class="pill-btn whitespace-nowrap text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] transition">كل الأنماط</button>
+            <button data-type="mcq" class="pill-btn whitespace-nowrap text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] transition">اختياري</button>
+            <button data-type="tf" class="pill-btn whitespace-nowrap text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] transition">صح وخطأ</button>
+            <button data-type="term" class="pill-btn whitespace-nowrap text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] transition">المصطلح العلمي</button>
+            <button data-type="list" class="pill-btn whitespace-nowrap text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] transition">أكمل بالتعداد</button>
+            <button data-type="compare" class="pill-btn whitespace-nowrap text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] transition">ما الفرق بين</button>
+          </div>
+          <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+            <input type="checkbox" id="wrongOnlyToggle" class="accent-[var(--primary)]" />
+            أخطائي فقط
+          </label>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="practiceStage" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 min-w-0"></div>
+    </section>
+
+    <!-- TAB 2: FULL SIMULATED EXAM -->
+    <section id="tab-mock" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">نموذج امتحان محاكاة متكامل (85 درجة)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">بنفس تقسيمة الدكتورة: اختياري (10) + صح وخطأ (10) + مصطلح علمي (10) + أكمل بالتعداد (25) + مقارنات (20) + أرقام وتطبيقات (10).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="mockTimer" class="font-mono text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">00:00</span>
+          <button id="toggleTimerBtn" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">تشغيل المؤقت</button>
+          <button id="newMockBtn" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">🔄 توليد نموذج جديد</button>
+        </div>
+      </div>
+      <div id="mockExamContainer" class="space-y-4"></div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div id="mockResultBox" class="text-sm font-semibold">أجب على الأسئلة ثم اضغط تصحيح الامتحان.</div>
+        <button id="gradeMockBtn" class="text-sm font-semibold px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">✅ تصحيح وإظهار الدرجة والنموذج</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUESTION BANK & REVIEW -->
+    <section id="tab-bank" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="bankSearch" type="search" placeholder="ابحث داخل بنك الأسئلة (مثال: كوكران، العنقودية، FINER، ألفا كرونباخ...)" class="flex-1 min-w-[200px] text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          <select id="bankStatusFilter" class="text-xs sm:text-sm px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="all">كل الحالات</option>
+            <option value="unmastered">غير مُتقَنة</option>
+            <option value="mastered">مُتقَنة ✓</option>
+            <option value="wrong">أخطأت فيها ✗</option>
+            <option value="high">متكررة في الامتحانات 🔥</option>
+          </select>
+          <select id="bankTopicFilter" class="text-xs sm:text-sm px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="all">كل المحاور</option>
+            <option value="lec1">المحاضرة 1</option>
+            <option value="samples">المجتمع والعينات</option>
+            <option value="quant_qual">الكمي والكيفي والأخطاء</option>
+            <option value="proposal">كتابة خطة البحث</option>
+            <option value="roadmap">خارطة الطريق</option>
+          </select>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]" id="bankCountInfo">عرض 0 سؤال</div>
+      </div>
+      <div id="bankListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 4: COMPREHENSIVE STUDY GUIDE -->
+    <section id="tab-guide" class="hidden space-y-3"></section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1) COMPREHENSIVE QUESTION BANK (140+ Questions covering 100% of material)
+    // =========================================================================
+    const TOPICS = {
+      lec1: 'المحاضرة 1: الأساسيات والمناهج',
+      samples: 'المجتمع والعينات (3.pptx)',
+      quant_qual: 'الكمي والكيفي والأخطاء (4.pptx)',
+      proposal: 'كتابة خطة البحث (16 محورًا)',
+      roadmap: 'خارطة الطريق'
+    };
+    const TYPE_LABELS = {
+      mcq: 'اختيار من متعدد',
+      tf: 'صح وخطأ',
+      term: 'المصطلح العلمي',
+      list: 'أكمل بالتعداد',
+      compare: 'ما الفرق بين'
+    };
+
+    const QUESTIONS = [
+      // ==================== المحاضرة 1: الأساسيات والمناهج ====================
+      {id:'l1-1', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت MCQ 1',
+       q:'ما هو الهدف الأساسي من البحث العلمي؟',
+       opts:['جمع بيانات عشوائية','اكتساب المعرفة','تأكيد المعتقدات الموجودة مسبقًا','الترفيه'], ans:1,
+       exp:'يهدف البحث العلمي إلى الوصول إلى المعرفة (الاستنتاجات) بناءً على الأدلة التي تم جمعها بشكل منهجي.'},
+      {id:'l1-2', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت MCQ 2',
+       q:'أي من الخصائص التالية ليست من خصائص البحث العلمي؟',
+       opts:['الدقة','الذاتية','الموضوعية','المنطقية'], ans:1,
+       exp:'«الذاتية» عكس الموضوعية وهي من مخاطر البحث العلمي وليست من خصائصه. (خدعة سؤال النفي: «ليست»)'},
+      {id:'l1-3', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت MCQ 3',
+       q:'أي منهج يُستخدم لدراسة الأحداث الماضية؟',
+       opts:['المنهج التجريبي','المنهج الوصفي','المنهج التاريخي','المنهج المقارن'], ans:2,
+       exp:'المنهج التاريخي يدرس الأحداث الماضية وينقدها للتحقق من صحتها وصلاحيتها.'},
+      {id:'l1-4', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت MCQ 4',
+       q:'ما هو تركيز المنهج الوصفي؟',
+       opts:['التنبؤ بالمستقبل فقط','تحليل الظروف الحالية','التجريب على المتغيرات','دراسة الأحداث الماضية'], ans:1,
+       exp:'المنهج الوصفي يركز على دراسة الظواهر في الحاضر وتحليل الظروف الحالية دون التلاعب بالمتغيرات.'},
+      {id:'l1-5', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت MCQ 5',
+       q:'ما هي خاصية البحث العلمي التي تسمح بتعميم النتائج على مجموعات أكبر؟',
+       opts:['الموضوعية','التعميم','الدقة','التجريب'], ans:1,
+       exp:'التعميم يضمن فائدة أوسع للنتائج وتطبيقها على مجموعات أكبر من المجتمع الذي أُجري عليه البحث.'},
+      {id:'l1-6', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت MCQ 6',
+       q:'أي منهج يتضمن التلاعب بالمتغيرات لاختبار الفرضيات؟',
+       opts:['المنهج التاريخي','المنهج التجريبي','المنهج الوصفي','منهج دراسة الحالة'], ans:1,
+       exp:'المنهج التجريبي يتضمن ضبط/التلاعب بالمتغيرات لتحديد آثارها منفردة أو مجتمعة.'},
+      {id:'l1-7', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت MCQ 7',
+       q:'أي منهج بحثي يجمع البيانات من مجموعات معينة من خلال الاستبيان؟',
+       opts:['دراسة الحالة','منهج المسح','تحليل المحتوى','التحليل التاريخي'], ans:1,
+       exp:'منهج المسح يجمع البيانات من عينة كبيرة بشكل منظم باستخدام أدوات مثل: الاستبيانات، المقابلات، الملاحظات، السجلات والوثائق.'},
+      {id:'l1-8', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت MCQ 8',
+       q:'ما هو أحد المخاطر الرئيسية التي تواجه البحث العلمي؟',
+       opts:['وجود بيانات كثيرة','غياب الموضوعية','الاستقرار المالي','وضوح الفروض'], ans:1,
+       exp:'غياب الموضوعية والعلمية في الملاحظات (إلى جانب التأثير الشخصي والتحيز) من أبرز مخاطر البحث العلمي.'},
+      {id:'l1-9', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت MCQ 9',
+       q:'المنهج ______ يُستخدم للتحقيق في العلاقات السببية من خلال مقارنة المتغيرات.',
+       opts:['السببي المقارن','التاريخي','الوصفي','التجريبي'], ans:0,
+       exp:'المنهج السببي المقارن يقارن المتغيرات المختلفة لتحديد العلاقات السببية بينها.'},
+      {id:'l1-10', topic:'lec1', type:'mcq', highYield:false, source:'المحاضرة 1 • شيت أكمل 7',
+       q:'نوع الاستدلال الذي يبني النظريات العامة بناءً على البيانات والملاحظات الخاصة هو:',
+       opts:['الاستدلال الاستقرائي','الاستدلال القياسي فقط','المنهج التاريخي','المسح الميداني'], ans:0,
+       exp:'الاستدلال الاستقرائي ينطلق من الجزء (بيانات وملاحظات خاصة) لبناء الكل (نظريات عامة).'},
+      {id:'l1-11', topic:'lec1', type:'tf', highYield:true, source:'المحاضرة 1 • مكرر امتحان',
+       q:'الموضوعية غير ضرورية في البحث العلمي.', ans:false,
+       exp:'خطأ (حيلة النفي: «غير»): الموضوعية ضرورية لضمان حيادية ودقة العملية البحثية وتجنب التحيزات الشخصية.'},
+      {id:'l1-12', topic:'lec1', type:'tf', highYield:true, source:'المحاضرة 1 • مكرر حرفيًا بالامتحان',
+       q:'المنهج التاريخي يُستخدم لتحليل الأحداث الحالية.', ans:false,
+       exp:'خطأ (حيلة تبديل المتقابلات): المنهج التاريخي يُستخدم لتحليل الأحداث «الماضية»، وليس الحالية.'},
+      {id:'l1-13', topic:'lec1', type:'tf', highYield:true, source:'المحاضرة 1 • مكرر حرفيًا بالامتحان',
+       q:'البحث العلمي يعتمد على النهج المنطقي والمنظم.', ans:true,
+       exp:'صواب — جملة منقولة حرفيًا من الشيت للامتحان.'},
+      {id:'l1-14', topic:'lec1', type:'tf', highYield:true, source:'المحاضرة 1 • مكرر حرفيًا بالامتحان',
+       q:'المنهج الوصفي غالبًا ما يُستخدم لوصف الظواهر الماضية.', ans:false,
+       exp:'خطأ (حيلة تبديل المتقابلات): المنهج الوصفي يُستخدم لوصف الظواهر «الحالية» في الحاضر.'},
+      {id:'l1-15', topic:'lec1', type:'tf', highYield:true, source:'المحاضرة 1 • مكرر حرفيًا بالامتحان',
+       q:'البحث العلمي يتطلب الدقة في جمع البيانات وتحليلها.', ans:true,
+       exp:'صواب — الدقة من الخصائص السبع الأساسية للبحث العلمي.'},
+      {id:'l1-16', topic:'lec1', type:'tf', highYield:true, source:'المحاضرة 1 • مكرر حرفيًا بالامتحان',
+       q:'التعميم خاصية أساسية للبحث العلمي، مما يجعله قابلًا للتطبيق على نطاق أوسع.', ans:true,
+       exp:'صواب — منقولة حرفيًا من الشيت للامتحان.'},
+      {id:'l1-17', topic:'lec1', type:'tf', highYield:true, source:'المحاضرة 1 • شيت T/F 7',
+       q:'دور الباحث يكون سلبيًا في المناهج التجريبية.', ans:false,
+       exp:'خطأ (حيلة عكس الصفة): دور الباحث يكون «إيجابيًا» في المناهج التجريبية لأنه يتحكم ويضبط المتغيرات.'},
+      {id:'l1-18', topic:'lec1', type:'tf', highYield:true, source:'المحاضرة 1 • مُعدّل في الامتحان',
+       q:'المنهج الوصفي (أو منهج المسح) يجمع البيانات من خلال التجارب.', ans:false,
+       exp:'خطأ (حيلة تبديل المنهج/الأداة): التجارب خاصة بالمنهج التجريبي، بينما المسح يجمع البيانات بالاستبيانات والمقابلات والملاحظات والسجلات.'},
+      {id:'l1-19', topic:'lec1', type:'tf', highYield:true, source:'المحاضرة 1 • مكرر حرفيًا بالامتحان',
+       q:'من المخاطر التي تواجه البحث العلمي التأثير الشخصي للباحثين على النتائج.', ans:true,
+       exp:'صواب — منقولة حرفيًا من الشيت للامتحان.'},
+      {id:'l1-20', topic:'lec1', type:'tf', highYield:true, source:'امتحان سابق • Q3 #9',
+       q:'لا يحتاج الباحث إلى مراجعة الأدب السابق قبل صياغة فرضيات البحث.', ans:false,
+       exp:'خطأ (حيلة النفي: «لا يحتاج»): مراجعة الأدب السابق ضرورية لتبرير وصياغة الفروض.'},
+      {id:'l1-21', topic:'lec1', type:'tf', highYield:true, source:'امتحان سابق • Q3 #10',
+       q:'يجب أن تكون الأهداف البحثية واضحة ومحددة.', ans:true,
+       exp:'صواب — من الجمل الحرفية في الامتحان السابق.'},
+      {id:'l1-22', topic:'lec1', type:'tf', highYield:true, source:'امتحان سابق • Q3 #11',
+       q:'تعتمد صياغة المشكلة البحثية على استخدام مصطلحات عامة وواسعة.', ans:false,
+       exp:'خطأ (حيلة عكس الصفة): يجب استخدام مصطلحات محددة ودقيقة وغير غامضة.'},
+      {id:'l1-23', topic:'lec1', type:'term', highYield:true, source:'امتحان سابق • Q4 #8',
+       q:'وسيلة الاستعلام والاستقصاء المنظم والدقيق، يقوم به الباحث للانتقال من المجهول إلى المعلوم، لاكتشاف علاقات جديدة.',
+       answers:['البحث العلمي','بحث علمي'],
+       exp:'تعريف «البحث العلمي» — ورد نصًا في الامتحان السابق.'},
+      {id:'l1-24', topic:'lec1', type:'term', highYield:true, source:'امتحان سابق • Q4 #9',
+       q:'أسلوب للتفكير والتنفيذ، يعتمده الباحث لإنجاز بحثه، لتنظيم أفكاره وتحليلها، وعرضها للوصول إلى حقائق حول الظاهرة، أو الحدث موضوع الدراسة.',
+       answers:['المنهج العلمي','منهج علمي'],
+       exp:'تعريف «المنهج العلمي» — ورد نصًا في الامتحان السابق.'},
+      {id:'l1-25', topic:'lec1', type:'term', highYield:true, source:'امتحان سابق • Q4 #10',
+       q:'منهج علمي يختص بدراسة الظواهر في الحاضر ويشتمل على مجموعة من الأساليب كأسلوب دراسة الحالة وأسلوب تحليل المحتوى.',
+       answers:['المنهج الوصفي','منهج وصفي'],
+       exp:'تعريف «المنهج الوصفي» — ورد نصًا في الامتحان السابق.'},
+      {id:'l1-26', topic:'lec1', type:'term', highYield:true, source:'امتحان سابق • مكرر في نموذجين',
+       q:'يفهم عادة على أنه السبب الذي من أجله قام الباحث ببحثه.',
+       answers:['اهداف البحث','أهداف البحث','الاهداف','اهداف الدراسة','أهداف الدراسة','أهمية البحث'],
+       exp:'ملاحظة مهمة: تكرر في الامتحانين؛ راجع التفرقة في سلايدك بين «أهداف البحث» (النتائج المحددة التي يسعى لتحقيقها) و«أهمية البحث» (السبب/لمن يفيد وما الإضافة).'},
+      {id:'l1-27', topic:'lec1', type:'list', highYield:true, source:'المحاضرة 1 • مكرر امتحان أكمل',
+       q:'اذكر خصائص البحث العلمي السبعة (أو على الأقل 4 منها في سؤال أكمل):',
+       items:['الموضوعية','الصدق','الأمانة العلمية','الدقة','المنطقية','التنظيم','التعميم'],
+       exp:'الخصائص السبع المكتوبة نصًا في هامش شيت المحاضرة الأولى (وفي الامتحان طلبت 4 منها في سؤال أكمل).'},
+      {id:'l1-28', topic:'lec1', type:'list', highYield:true, source:'المحاضرة 1 • شيت مقالي 3',
+       q:'ما هي المخاطر الرئيسية السبع التي قد تواجه البحث العلمي؟',
+       items:[
+         'عدم الحصول على جميع الحقائق المتعلقة بالمشكلة يجعل النتائج قائمة على أدلة ناقصة',
+         'إهمال الدقة في الملاحظة وتجاهل بعض العوامل المؤثرة',
+         'غياب الموضوعية والعلمية في الملاحظات',
+         'التقيد بنماذج تفكير جامدة وعدم قبول المواقف أو النتائج الجديدة',
+         'تجاهل الأدلة المضادة للفرضيات مما يعيق اكتشاف الحقيقة',
+         'عدم الدقة في تحديد العلاقة بين السبب والنتيجة',
+         'التسرع في إعلان النتائج دون أدلة كافية أو اعتمادًا على نظرية غير مؤكدة'
+       ],
+       exp:'النقاط السبع الكاملة من شيت المحاضرة الأولى.'},
+      {id:'l1-29', topic:'lec1', type:'list', highYield:true, source:'المحاضرة 1 • شيت مقالي 4',
+       q:'ما هي الأدوات الأربعة التي يستخدمها منهج المسح لجمع البيانات؟',
+       items:[
+         'الاستبيانات: تُرسل إلى الأفراد للحصول على إجابات مكتوبة',
+         'المقابلات: تُجرى شخصيًا أو عبر الهاتف للحصول على بيانات مباشرة',
+         'الملاحظات: لمراقبة الظواهر أو السلوكيات في بيئتها الطبيعية',
+         'السجلات والوثائق: لتحليل المعلومات الموجودة مسبقًا'
+       ],
+       exp:'هدف منهج المسح: جمع بيانات من عينة كبيرة بشكل منظم وتحليلها واستخلاص النتائج.'},
+      {id:'l1-30', topic:'lec1', type:'list', highYield:true, source:'امتحان سابق • أكمل Q3 #2 و #3',
+       q:'يمكن تقسيم مناهج البحث العلمي الأساسية إلى (3) مناهج، كما أن أول خطوة في البحث العلمي هي:',
+       items:['المنهج الوصفي','المنهج التاريخي','المنهج التجريبي','أول خطوة: الشعور بالمشكلة / تحديد مشكلة البحث'],
+       exp:'الـ 3 مناهج الرئيسية في شيت المحاضرة الأولى هي الوصفي والتاريخي والتجريبي.'},
+      {id:'l1-31', topic:'lec1', type:'compare', highYield:true, source:'المحاضرة 1 • جدول الشيت الكامل',
+       q:'اشرح الفرق بين المنهج الوصفي والمنهج التاريخي والمنهج التجريبي (من حيث: الهدف، الطبيعة، اختصاص التركيز، والمظاهر المشتركة):',
+       headers:['وجه المقارنة','المنهج الوصفي','المنهج التاريخي','المنهج التجريبي'],
+       rows:[
+         ['الهدف','وصف حاضر الحوادث والأشياء لفهمها وتوجيه مستقبلها','تحديد صحة أو صلاحية الحوادث والأشياء الماضية','ضبط عوامل الحوادث والأشياء لتحديد آثارها منفردة أو مجتمعة'],
+         ['الطبيعة','نظرية تحليلية ميدانية/مكتبية تصف الظواهر دون تدخل أو ضبط من الباحث','نظرية تحليلية نافذة (ميدانيًا أو مكتبيًا) تصف الأحداث دون تدخل أو ضبط على الإطلاق','نظرية تحليلية مقننة في بيئات منظمة مع تحكم الباحث بالعوامل والمتغيرات'],
+         ['اختصاص التركيز','دراسة الواقع كما هو بهدف وصفه لفهمه والتعامل معه','دراسة الماضي كما هو مع نقد الموجود فيه للتحقق من صلاحيته','دراسة الواقع بهدف تنبؤ مستقبله والتحكم في الموجود لإيجاد شيء جديد'],
+         ['مظاهر مشتركة','وصف واقع الحوادث وماضيها لتوجيه المستقبل واقتراح بدائل (تاريخية وتجريبية)','التحقق من صلاحية الماضي بالتحليل والنقد والوصف لتصحيحه وتوجيه الحاضر/المستقبل','يتناول المستقبل عبر دراسة ماضي المشكلة (تاريخية) ووصف المشكلة وعواملها (وصفية)']
+       ],
+       exp:'الجدول الكامل من شيت المحاضرة الأولى — مهم جدًا لسؤال المقارنة.'},
+      {id:'l1-32', topic:'lec1', type:'list', highYield:true, source:'المحاضرة 1 • شيت مقالي 1 و 5',
+       q:'اذكر دور الموضوعية وأهمية التعميم في البحث العلمي (نقطتان لكل منهما):',
+       items:[
+         'دور الموضوعية: ضمان حيادية ودقة العملية البحثية وتجنب التحيزات الشخصية والتأثيرات الذاتية',
+         'أثر الموضوعية: نتائج موثوقة وقابلة للتعميم، تعزيز مصداقية البحث، تطوير المعرفة العلمية بطريقة منهجية عادلة',
+         'أهمية التعميم: يسمح بتطبيق نتائج الدراسة على مجموعات أكبر من المجتمع الذي أُجري عليه البحث',
+         'أثر التعميم: يضمن فائدة أوسع للنتائج ويساعد في تطوير النظريات العلمية وحل المشكلات'
+       ],
+       exp:'سؤالا المقالي 1 و5 من شيت المحاضرة الأولى.'},
+
+      // ==================== المجتمع والعينات (3.pptx) ====================
+      {id:'s-1', topic:'samples', type:'term', highYield:true, source:'3.pptx شريحة 5 • مكرر في نموذجين',
+       q:'كامل الأفراد أو الأحداث أو المشاهدات موضوع البحث أو الدراسة.',
+       answers:['مجتمع الدراسة','المجتمع','المجتمع الاحصائي','المجتمع الإحصائي'],
+       exp:'ورد نصًا في نموذجي الامتحانات السابقة ومنقول حرفيًا من 3.pptx شريحة 5.'},
+      {id:'s-2', topic:'samples', type:'term', highYield:true, source:'3.pptx شريحة 5 • مكرر في نموذجين',
+       q:'مجموعة جزئية من مجتمع الدراسة يتم اختيارها بطريقة معينة.',
+       answers:['العينة','عينة الدراسة','عينه','العينه'],
+       exp:'ورد نصًا في نموذجي الامتحانات السابقة ومنقول حرفيًا من 3.pptx شريحة 5.'},
+      {id:'s-3', topic:'samples', type:'term', highYield:true, source:'3.pptx شريحة 4',
+       q:'أسلوب يتم فيه تجميع بيانات عن جميع مفردات المجتمع الأصلي (ويسمى أحيانًا أسلوب التعداد).',
+       answers:['الحصر الشامل','اسلوب الحصر الشامل','أسلوب الحصر الشامل','التعداد','اسلوب التعداد'],
+       exp:'من أمثلته التعداد السكاني والصناعي.'},
+      {id:'s-4', topic:'samples', type:'term', highYield:true, source:'3.pptx شريحة 22 • مكرر امتحان',
+       q:'أنواع من العينات تُستخدم في حالة عدم القدرة على تحديد مجتمع الدراسة بشكل دقيق، وتتصف بأنها لا تعطي نفس الفرصة لجميع أفراد المجتمع بالظهور في العينة.',
+       answers:['العينات غير العشوائية','العينة غير العشوائية','العينات غير الاحتمالية','العينة غير الاحتمالية','غير العشوائية','غير الاحتمالية'],
+       exp:'ورد نصًا في الامتحان السابق (سؤال 4 رقم 4) ومنقول حرفيًا من 3.pptx شريحة 22.'},
+      {id:'s-5', topic:'samples', type:'term', highYield:true, source:'3.pptx شريحة 23',
+       q:'عينة ينتقي فيها الباحث أفراد عينته طبقًا للغرض المستهدف تحقيقه وبناءً على معرفته دون قيود غير الكفاءة أو المؤهل أو الاختصاص.',
+       answers:['العينة القصدية','العينة الغرضية','القصدية','الغرضية','العينه الغرضيه','العينه القصديه'],
+       exp:'Purposive Sample: غير ممثلة لكافة وجهات النظر لكنها مصدر ثري للمعلومات وأساس متين للتحليل.'},
+      {id:'s-6', topic:'samples', type:'term', highYield:true, source:'3.pptx شريحة 24',
+       q:'عينة تُشبه العينة الطبقية في تقسيم المجتمع إلى طبقات، لكنها لا تستعمل الأسلوب العشوائي بل أسلوب الصدفة والقصد.',
+       answers:['العينة الحصصية','الحصصية','العينه الحصصيه'],
+       exp:'Quota Sample: تُستخدم في دراسة الرأي العام والدراسات التربوية والاجتماعية.'},
+      {id:'s-7', topic:'samples', type:'term', highYield:true, source:'3.pptx شريحة 25',
+       q:'عينة يتم اختيارها بالصدفة (مثل استطلاع صحيفة للرأي العام) وتمثل نفسها فقط وغالبًا غير ممثلة للمجتمع لكنها سهلة وسريعة.',
+       answers:['عينة الصدفة','العينة العرضية','الصدفة','العرضية','عينه الصدفه'],
+       exp:'Accidental Sample.'},
+      {id:'s-8', topic:'samples', type:'term', highYield:true, source:'3.pptx شريحة 19',
+       q:'عينة يُقسَّم فيها المجتمع إلى عدة شرائح وكل شريحة إلى شرائح أخرى (مثل عنقود عنب ضخم) لتسهيل الالتقاء بأفراد العينة وعدم تعطيل العمل.',
+       answers:['العينة العنقودية','العنقودية','العينه العنقوديه'],
+       exp:'Cluster Sample — مثل: وزارة ← مديريات ← مدارس ← صفوف ← طلبة.'},
+      {id:'s-9', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 13',
+       q:'إذا كان مجتمع الدراسة يتكون من 60 طالبًا والمطلوب اختيار عينة منتظمة عددها 12 طالبًا، فإن طول فترة الاختيار يساوي:',
+       opts:['3','5','12','48'], ans:1,
+       exp:'طول فترة الاختيار = حجم المجتمع ÷ حجم العينة = 60 ÷ 12 = 5. ثم نختار رقمًا عشوائيًا بين 1 و5 (مثلاً 3) ونضيف 5 في كل مرة (3، 8، 13، 18، 23...).'},
+      {id:'s-10', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 13',
+       q:'في المثال السابق (60 طالبًا، عينة منتظمة 12، وطول الفترة 5)، لو كان الرقم العشوائي الأول هو 3، فما هو تسلسل العنصر الثالث في العينة؟',
+       opts:['8','13','18','15'], ans:1,
+       exp:'العنصر الأول = 3، الثاني = 3 + 5 = 8، الثالث = 8 + 5 = 13.'},
+      {id:'s-11', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 9 (شجرة التصنيف)',
+       q:'أي مجموعة من العينات التالية تُستخدم عندما يكون المجتمع «معروفًا» و«غير متجانس»؟',
+       opts:['البسيطة والمنتظمة','الطبقية والعنقودية','الصدفية والحصصية','الغرضية والصدفية'], ans:1,
+       exp:'شجرة 3.pptx شريحة 9: معروف + متجانس = بسيطة ومنتظمة | معروف + غير متجانس = طبقية وعنقودية | غير معروف = صدفية وحصصية وغرضية.'},
+      {id:'s-12', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 10',
+       q:'يتم اختيار العينة العشوائية البسيطة وفق أسلوبي:',
+       opts:['الصدفة والقصد','القرعة وجداول الأرقام العشوائية','الحصص والطبقات','الاستبيان والمقابلة'], ans:1,
+       exp:'القرعة (Lottery method) وجداول الأرقام العشوائية (Random number table).'},
+      {id:'s-13', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 29',
+       q:'يتراوح حجم العينة الملائم لمعظم أنواع الأبحاث بين:',
+       opts:['5 إلى 20 مفردة','30 إلى 500 مفردة','1000 إلى 5000 مفردة','10 إلى 30 مفردة'], ans:1,
+       exp:'قاعدة 3.pptx شريحة 29: 30 إلى 500 مفردة ملائمة لمعظم الأبحاث.'},
+      {id:'s-14', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 29',
+       q:'عند استخدام العينة الطبقية (ذكور/إناث، كبار/صغار)، يجب ألا يقل حجم العينة لكل فئة (طبقة) عن:',
+       opts:['10 مفردات','20 مفردة','30 مفردة','100 مفردة'], ans:2,
+       exp:'يجب ألا يقل حجم العينة لكل فئة/طبقة عن 30 مفردة.'},
+      {id:'s-15', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 29',
+       q:'عند استخدام الانحدار المتعدد لدراسة تحتوي على 6 متغيرات، يُفضّل ألا يقل حجم العينة عن:',
+       opts:['30 مفردة','40 مفردة','60 مفردة','120 مفردة'], ans:2,
+       exp:'يجب أن يكون حجم العينة 10 أضعاف عدد المتغيرات (6 × 10 = 60 مفردة).'},
+      {id:'s-16', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 30 (جدول الحجم)',
+       q:'وفقًا لجدول حجم العينة المناسب (Krejcie & Morgan)، إذا كان حجم المجتمع الأصلي 1,000,000 فإن حجم العينة المناسب هو:',
+       opts:['201','322','375','384'], ans:3,
+       exp:'من جدول شريحة 30: عند 550 → 226 | 1100 → 285 | 2000 → 322 | 15000 → 375 | 75000 → 382 | 1,000,000 → 384.'},
+      {id:'s-17', topic:'samples', type:'mcq', highYield:false, source:'3.pptx شريحة 17-18',
+       q:'مجتمع مكون من 3 طبقات: عليا (1000)، وسطى (4000)، دنيا (5000). ما نسبة الطبقة الوسطى عند التوزيع النسبي؟',
+       opts:['10%','40%','50%','25%'], ans:1,
+       exp:'المجموع = 10,000 ← نسبة الطبقة الوسطى = 4000 ÷ 10000 = 40%.'},
+      {id:'s-18', topic:'samples', type:'tf', highYield:true, source:'3.pptx شريحة 3',
+       q:'بشكل عام، كلما كان حجم العينة أكبر، زاد تمثيلها لخصائص المجتمع موضوع الدراسة.', ans:true,
+       exp:'صواب — مما يساعد في تعميم النتائج ورفض الفرضية التي لا تتفق مع سمات المجتمع.'},
+      {id:'s-19', topic:'samples', type:'tf', highYield:true, source:'3.pptx شريحة 26',
+       q:'توجد نسبة مئوية ثابتة من حجم مجتمع الدراسة يمكن تطبيقها على جميع الحالات لتحديد حجم العينة.', ans:false,
+       exp:'خطأ (حيلة النفي المحذوف): «لا توجد» نسبة مئوية معينة تنطبق على جميع الحالات.'},
+      {id:'s-20', topic:'samples', type:'tf', highYield:true, source:'3.pptx شريحة 10',
+       q:'تُستخدم العينة العشوائية البسيطة في حالة عدم تجانس أفراد المجتمع وعدم معرفتهم.', ans:false,
+       exp:'خطأ: يشترط للعشوائية البسيطة أن يكون جميع أفراد المجتمع معروفين وأن يوجد تجانس بينهم.'},
+      {id:'s-21', topic:'samples', type:'tf', highYield:true, source:'3.pptx شريحة 24',
+       q:'تستعمل العينة الحصصية الأسلوب العشوائي في اختيار أفراد كل طبقة.', ans:false,
+       exp:'خطأ: هذا هو الفرق الجوهري بينها وبين الطبقية! الحصصية تستعمل أسلوب الصدفة والقصد وليس العشوائي.'},
+      {id:'s-22', topic:'samples', type:'tf', highYield:true, source:'3.pptx شريحة 25',
+       q:'عينة الصدفة (العرضية) غالبًا ما تكون غير ممثلة لمجتمع الدراسة وتمثل نفسها فقط.', ans:true,
+       exp:'صواب — لكنها سهلة الاستخدام وتعطي فكرة سريعة عن رأي الأفراد.'},
+      {id:'s-23', topic:'samples', type:'tf', highYield:true, source:'3.pptx شريحة 28',
+       q:'إذا كان مجتمع الدراسة متجانسًا تمامًا (مثل فحص دم المريض)، فيمكن اختيار عينة صغيرة وممثلة.', ans:true,
+       exp:'صواب — أما غير المتجانس فيتطلب زيادة حجم العينة لضمان التمثيل.'},
+      {id:'s-24', topic:'samples', type:'tf', highYield:true, source:'3.pptx شريحة 29',
+       q:'توجد علاقة عكسية بين حجم العينة وحجم مجتمع الدراسة.', ans:false,
+       exp:'خطأ (تبديل متقابلات): علاقة «طردية» — كلما كبر حجم المجتمع اقتضى الأمر زيادة حجم العينة.'},
+      {id:'s-25', topic:'samples', type:'tf', highYield:false, source:'3.pptx شريحة 6',
+       q:'معرفة مدى صلاحية نوع من الأدوية بفتح جميع العبوات يُعد مثالًا يوضح ضرورة استخدام العينة لتجنب تلف العناصر.', ans:true,
+       exp:'صواب — من الأسباب الخمسة للجوء إلى العينات (تلف العناصر نتيجة أخذ المشاهدات عليها).'},
+      {id:'s-26', topic:'samples', type:'list', highYield:true, source:'3.pptx شريحة 6-7 • مكرر في نموذجين',
+       q:'من أسباب اللجوء إلى استخدام العينات (اذكر الأسباب الـ 5):',
+       items:[
+         'التكلفة والجهد وطول الوقت',
+         'التجانس التام (مثل عينة مادة كيميائية)',
+         'تلف العناصر نتيجة أخذ المشاهدات عليها (مثل فحص الأدوية)',
+         'عدم إمكانية حصر مجتمع الدراسة (مثل مرضى سرطان حاليًا ومستقبلًا)',
+         'حساسية التجربة (مثل تجريب طريقة تدريس جديدة على عينة أولًا)'
+       ],
+       exp:'سؤال «أكمل» مكرر حرفيًا في نموذجي الامتحانات السابقة!'},
+      {id:'s-27', topic:'samples', type:'list', highYield:true, source:'3.pptx شريحة 26-29 • مكرر في نموذجين',
+       q:'هناك مجموعة من العوامل تؤثر في حجم عينة الدراسة وهي (3 عوامل):',
+       items:[
+         'درجة الدقة والثقة المرجو تحقيقها (علاقة طردية)',
+         'مدى تجانس مجتمع الدراسة (متجانس = صغيرة، غير متجانس = كبيرة)',
+         'حجم مجتمع الدراسة (علاقة طردية)'
+       ],
+       exp:'سؤال «أكمل» مكرر حرفيًا في نموذجي الامتحانات السابقة!'},
+      {id:'s-28', topic:'samples', type:'list', highYield:true, source:'3.pptx شريحة 15',
+       q:'اذكر خطوات تحديد العينة العشوائية الطبقية (4 خطوات):',
+       items:[
+         'تقسيم المجتمع إلى فئات أو مجموعات متجانسة وفقًا لخاصية معينة',
+         'تحديد عدد مفردات العينة الكلية',
+         'تحديد نسبة كل طبقة في العينة المختارة إلى إجمالي حجم المجتمع الأصلي',
+         'تحديد عدد الأفراد لكل طبقة في العينة المختارة'
+       ],
+       exp:'من 3.pptx شريحة 15.'},
+      {id:'s-29', topic:'samples', type:'list', highYield:true, source:'3.pptx شريحة 10',
+       q:'اذكر شرطي اللجوء إلى العينة العشوائية البسيطة وأسلوبي اختيارها:',
+       items:[
+         'شرط 1: أن تكون جميع أفراد مجتمع البحث معروفين',
+         'شرط 2: أن يوجد تجانس بين هؤلاء الأفراد',
+         'أسلوب 1: القرعة (Lottery method)',
+         'أسلوب 2: جداول الأرقام العشوائية (Random number table)'
+       ],
+       exp:'من 3.pptx شريحة 10.'},
+      {id:'s-30', topic:'samples', type:'compare', highYield:true, source:'3.pptx • مكرر امتحان Q5 #1 (8 درجات)',
+       q:'ما الفرق بين العينات العشوائية (الاحتمالية) والعينات غير العشوائية (غير الاحتمالية)؟',
+       headers:['وجه المقارنة','العينات العشوائية (الاحتمالية)','العينات غير العشوائية (غير الاحتمالية)'],
+       rows:[
+         ['معرفة المجتمع','تُستخدم عندما يكون مجتمع الدراسة معروفًا ومحدد الإطار','تُستخدم عند عدم القدرة على تحديد مجتمع الدراسة بدقة (غير معروف)'],
+         ['فرصة الظهور','تعطي نفس الفرصة لجميع أفراد المجتمع بالظهور في العينة','لا تعطي نفس الفرصة لجميع أفراد المجتمع بالظهور في العينة'],
+         ['التمثيل والتعميم','أكثر تمثيلًا للمجتمع وتسمح بتعميم النتائج','أقل تمثيلًا غالبًا (تُختار لغرض محدد أو بالصدفة)'],
+         ['الأنواع','للمتجانس: البسيطة، المنتظمة | لغير المتجانس: الطبقية، العنقودية','القصدية (الغرضية)، الحصصية، الصدفة (العرضية) *(وفي ملف الخطة: الميسّرة وكرة الثلج)*']
+       ],
+       exp:'ورد حرفيًا في الامتحان السابق بقيمة 8 درجات!'},
+      {id:'s-31', topic:'samples', type:'compare', highYield:false, source:'3.pptx شريحة 15 و 24',
+       q:'ما الفرق بين العينة العشوائية الطبقية والعينة الحصصية؟',
+       headers:['وجه المقارنة','العينة الطبقية العشوائية','العينة الحصصية'],
+       rows:[
+         ['تقسيم المجتمع','تقسّم المجتمع إلى طبقات متجانسة حسب خاصية','تقسّم المجتمع إلى طبقات حسب خصائص الظاهرة'],
+         ['أسلوب الاختيار داخل كل طبقة','تستخدم الأسلوب العشوائي','لا تستخدم العشوائي، بل الصدفة والقصد'],
+         ['نوع العينة','احتمالية (عشوائية) — مجتمع معروف','غير احتمالية (غير عشوائية) — مجتمع غير معروف بدقة']
+       ],
+       exp:'نقطة مقارنة دقيقة ومحببة جدًا في الامتحانات!'},
+
+      // ==================== الكمي والكيفي والأخطاء (4.pptx) ====================
+      {id:'q-1', topic:'quant_qual', type:'mcq', highYield:true, source:'4.pptx شريحة 3',
+       q:'متى يتم اللجوء إلى المدخل الكيفي (النوعي) في البحث؟',
+       opts:['عند توفر نظريات محددة ومقاييس ثابتة إحصائيًا','عندما تكون هناك معرفة محدودة عن موضوع معين أو شك في النظريات المتاحة','عند اختبار المتغيرات التجريبية وضبط الاعتراضية','عند التعبير عن البيانات بالأرقام فقط'], ans:1,
+       exp:'يُلجأ للكيفي عندما تكون المعرفة محدودة، أو النظريات متحيزة/مشكوك فيها، أو عند تحليل البيانات بأسلوب غير كمي.'},
+      {id:'q-2', topic:'quant_qual', type:'mcq', highYield:true, source:'4.pptx شريحة 5-6',
+       q:'في ظل البحوث الكمية، يتم تصميم الدراسة ووضع الفرضيات ووصف المتغيرات:',
+       opts:['بعد الانتهاء من جمع البيانات وتحليلها','أثناء عملية جمع البيانات فقط','عند إعداد مشروع الدراسة وقبل البدء في جمع البيانات','لا يتم وضع فرضيات أصلًا'], ans:2,
+       exp:'بعكس البحوث الكيفية (حيث تظهر الفرضيات وتُشتق من البيانات أثناء جمعها وبعد تحليلها).'},
+      {id:'q-3', topic:'quant_qual', type:'mcq', highYield:true, source:'4.pptx شريحة 7',
+       q:'أي مما يلي يُعد من طرق جمع البيانات في البحث الكمي؟',
+       opts:['المقابلات الطويلة بأسئلة مفتوحة','مجموعات المناقشة الجماعية الطويلة','الاستبانات (ورقية/إلكترونية) والمقابلات القصيرة بأسئلة محددة','تحليل الصور والاتصالات غير اللفظية فقط'], ans:2,
+       exp:'الكمي يجمع معلومات رقمية عبر استبانات ومقابلات قصيرة محددة ومراجعة وثائق رقمية.'},
+      {id:'q-4', topic:'quant_qual', type:'mcq', highYield:true, source:'4.pptx شريحة 8',
+       q:'تعتمد دقة وصحة نتائج البحث الكمي على:',
+       opts:['مهارة الباحث وتفسيره الشخصي','معرفة استخدام آلة القياس','حجم العينة الصغير غير العشوائي','غياب الاختبارات الإحصائية'], ans:1,
+       exp:'بينما دقة وصحة نتائج البحث النوعي تعتمد على «مهارة الباحث».'},
+      {id:'q-5', topic:'quant_qual', type:'mcq', highYield:true, source:'4.pptx شريحة 8',
+       q:'نتائج البحث النوعي (الكيفي) تُعد:',
+       opts:['موضوعية نهائية (Objective)','تخضع لتفسير ورأي الباحث (Subjective)','خاضعة لمعادلات إحصائية دقيقة','مُعبَّرًا عنها بالأرقام فقط'], ans:1,
+       exp:'النوعي = Subjective (تخضع لرأي الباحث) | الكمي = Objective (معادلات إحصائية نهائية).'},
+      {id:'q-6', topic:'quant_qual', type:'mcq', highYield:true, source:'4.pptx شريحة 9',
+       q:'أي بحث يستغرق وقتًا أطول في «تحليل البيانات» ووقتًا أقل في «إعداد المقترح البحثي»؟',
+       opts:['البحث الكمي','البحث النوعي (الكيفي)','المنهج التجريبي','كلاهما متساوٍ دائمًا'], ans:1,
+       exp:'النوعي: وقت أقل في المقترح + وقت أطول في التحليل + إجمالًا وقت طويل. الكمي: العكس تمامًا!'},
+      {id:'q-7', topic:'quant_qual', type:'mcq', highYield:false, source:'4.pptx شريحة 14 (SmartArt)',
+       q:'جمع البيانات وتنفيذ مهمات البحث ثم اقتراح منهجية تتواؤم مع ذلك يُعد خطأ منهجيًا يشبه:',
+       opts:['الاختيار العشوائي السليم','وضع العربة قبل الحصان القادر على جرها','التشبع النظري','الترجمة العكسية'], ans:1,
+       exp:'عبارة مميزة جدًا وردت نصًا في SmartArt شريحة 14 من ملف 4.pptx!'},
+      {id:'q-8', topic:'quant_qual', type:'tf', highYield:true, source:'4.pptx شريحة 8',
+       q:'في البحث الكمي، يكون حجم العينة صغيرًا وغير عشوائي الاختيار.', ans:false,
+       exp:'خطأ (تبديل متقابلات): الكمي = كبير وعشوائي | النوعي = صغير وغير عشوائي.'},
+      {id:'q-9', topic:'quant_qual', type:'tf', highYield:true, source:'4.pptx شريحة 8',
+       q:'بيانات البحث النوعي لا تخضع لاختبارات إحصائية.', ans:true,
+       exp:'صواب — ويُعبَّر عن نتائجها بالنص وليس بالأرقام.'},
+      {id:'q-10', topic:'quant_qual', type:'tf', highYield:true, source:'4.pptx شريحة 9',
+       q:'إجمالًا، يحتاج البحث الكمي لوقت طويل مقارنة بالبحث النوعي.', ans:false,
+       exp:'خطأ (تبديل): البحث «النوعي» هو الذي يحتاج إجمالًا لوقت طويل مقارنة بالكمي.'},
+      {id:'q-11', topic:'quant_qual', type:'tf', highYield:true, source:'4.pptx شريحة 4',
+       q:'في البحوث الكيفية، تظهر الفرضيات أو تُشتق من مجموعة البيانات أثناء جمعها وبعد تحليلها.', ans:true,
+       exp:'صواب — بعكس البحوث الكمية التي تضع الفرضيات مسبقًا قبل جمع البيانات.'},
+      {id:'q-12', topic:'quant_qual', type:'tf', highYield:true, source:'4.pptx شريحة 7',
+       q:'في البحث الكمي، تختلف الأسئلة والإجابات طولًا ونوعًا.', ans:false,
+       exp:'خطأ: هذا في البحث «النوعي»؛ أما الكمي فعادةً تكون الأسئلة والإجابات فيه محددة طولًا ونوعًا.'},
+      {id:'q-13', topic:'quant_qual', type:'tf', highYield:true, source:'4.pptx شريحة 12 (SmartArt)',
+       q:'عدم الدقة في كتابة أسماء الباحثين وسنوات إعداد الدراسات السابقة يدخل ضمن مفهوم أخلاقيات البحث العلمي.', ans:true,
+       exp:'صواب — ورد نصًا في SmartArt شريحة 12 من ملف 4.pptx.'},
+      {id:'q-14', topic:'quant_qual', type:'tf', highYield:false, source:'4.pptx شريحة 11',
+       q:'قبول مشكلة البحث التي تخطر ببال الباحث للوهلة الأولى دون التعمق في أهميتها يُعد ممارسة سليمة في تخطيط البحث.', ans:false,
+       exp:'خطأ: يُعد أول خطأ من الأخطاء الشائعة عند تخطيط البحث.'},
+      {id:'q-15', topic:'quant_qual', type:'tf', highYield:false, source:'4.pptx شريحة 12 (SmartArt)',
+       q:'عند مراجعة الدراسات السابقة، يكفي التركيز على نتائجها دون النظر إلى طرقها ومقاييسها وأساليب معالجتها للبيانات.', ans:false,
+       exp:'خطأ: إغفال الطرق والمقاييس يفقد الباحث أفكارًا موجهة لأدوات وإجراءات بحثه.'},
+      {id:'q-16', topic:'quant_qual', type:'compare', highYield:true, source:'4.pptx شرائح 7–9 • مكرر حرفيًا بالامتحان (8 درجات)',
+       q:'ما الفرق بين البحث النوعي (الكيفي) والبحث الكمي في البحث العلمي؟ (الـ 10 فروقات الكاملة)',
+       headers:['#','البحث النوعي (الكيفي)','البحث الكمي'],
+       rows:[
+         ['1','الغرض: استكشاف، معرفة، أو فهم أسباب ودوافع غير محددة مسبقًا','الغرض: قياس، تنبؤ، أو تحديد علاقات هامة بين أمر ما وأسباب محددة مسبقًا'],
+         ['2','جمع البيانات: مقابلات طويلة مفتوحة، ملاحظة، وثائق لمعلومات تصنيفية','جمع البيانات: استبانات، مقابلات قصيرة محددة، وثائق لمعلومات رقمية'],
+         ['3','تختلف الأسئلة والإجابات طولًا ونوعًا','عادةً الأسئلة والإجابات محددة طولًا ونوعًا'],
+         ['4','حجم العينة صغير وغير عشوائية الاختيار','حجم العينة كبير وعشوائية الاختيار'],
+         ['5','البيانات لا تخضع لاختبارات إحصائية','البيانات تخضع لاختبارات إحصائية دقيقة'],
+         ['6','نتائجها تخضع لتفسير ورأي الباحث (Subjective)','نتائجها تخضع لمعادلات إحصائية وهي نهائية (Objective)'],
+         ['7','دقة وصحة نتائجها تعتمد على مهارة الباحث','دقة وصحة نتائجها تعتمد على معرفة استخدام آلة القياس'],
+         ['8','وقت أطول في تحليل البيانات، وأقل في إعداد المقترح البحثي','وقت أطول في إعداد المقترح البحثي، وأقل في تحليل البيانات'],
+         ['9','يُعبَّر عنه بالنص','يُعبَّر عنه بالأرقام'],
+         ['10','إجمالًا يحتاج لوقت طويل مقارنة بالكمي','إجمالًا يحتاج لوقت قصير مقارنة بالنوعي']
+       ],
+       exp:'جدول كامل من 4.pptx — نزل حرفيًا في الامتحان السابق بقيمة 8 درجات!'},
+      {id:'q-17', topic:'quant_qual', type:'list', highYield:true, source:'4.pptx شريحة 11',
+       q:'اذكر الأخطاء الشائعة عند تخطيط البحث (6 أخطاء):',
+       items:[
+         'قبول مشكلة البحث للوهلة الأولى أو المقترحة من الغير دون التعمق في أهميتها واتفاقها مع قدراته',
+         'اختيار مشكلة غامضة أو واسعة المجال متشعبة في متطلباتها التنفيذية',
+         'اقتراح أسئلة فضفاضة أو أسئلة متعددة غير ضرورية',
+         'اقتراح فرضيات غامضة أو غير قابلة للقياس أو تجاهلها بالكامل',
+         'إغفال عامل هام كإغفال مراجعة الدراسات السابقة أو عدم تحديد وسائل جمع وتحليل البيانات',
+         'التساهل في تطوير خطة محكمة مدروسة للبحث'
+       ],
+       exp:'النقاط الست كاملة من شريحة 11 في 4.pptx.'},
+      {id:'q-18', topic:'quant_qual', type:'list', highYield:true, source:'4.pptx شريحة 12 (SmartArt)',
+       q:'اذكر أخطاء مراجعة الدراسات والأبحاث السابقة (4 أخطاء):',
+       items:[
+         'سرعة إجراء مراجعة الدراسات السابقة مما يتجاوز معلومات هامة أو يبحث مشكلة مدروسة للتو',
+         'عدم التوسع في الاطلاع والاعتماد على المصادر الثانوية أو الاكتفاء بملخصات الأبحاث',
+         'التركيز على نتائج الدراسات السابقة دون طرقها ومقاييسها وأساليب معالجتها للبيانات',
+         'عدم الدقة أو الخطأ في كتابة أسماء الباحثين أو سنوات الإعداد (خطأ في أخلاقيات البحث العلمي)'
+       ],
+       exp:'مستخرجة بالكامل من SmartArt شريحة 12 في 4.pptx.'},
+      {id:'q-19', topic:'quant_qual', type:'list', highYield:true, source:'4.pptx شريحة 13–14 (SmartArt)',
+       q:'اذكر أخطاء منهجية البحث (7 أخطاء):',
+       items:[
+         'التهاون في اقتراح منهجية متكاملة تأخذ كافة خطوات مراحل البحث في اعتبارها',
+         'التهاون في اختبار عينات أو مصادر البحث (بيانات ثانوية أو غير كافية)',
+         'الاعتماد على عمال أو مساعدين غير مؤهلين في أخذ العينات بدون إشراف الباحث',
+         'الميل لاختيار اختبارات وأساليب سهلة أقل مما يتطلبه البحث',
+         'وضع ملخص بحث أو جمع بيانات ثم اقتراح منهجية تتواؤم مع ذلك (العربة قبل الحصان)',
+         'استخدام أعداد محددة/غير كافية من العينات مما يعطي بيانات غير ذات قيمة علمية عامة',
+         'استعمال أدوات ومقاييس وأساليب غير ملائمة لطبيعة البحث'
+       ],
+       exp:'مستخرجة بالكامل من SmartArt شريحتي 13 و14 في 4.pptx.'},
+      {id:'q-20', topic:'quant_qual', type:'list', highYield:false, source:'4.pptx شريحة 3–4',
+       q:'اذكر الحالات الأربعة لاستخدام المدخل الكيفي في البحث العلمي:',
+       items:[
+         'عندما تكون هناك معرفة محدودة أو شك في النظريات المتوفرة أو أنها متحيزة',
+         'الاعتماد على دراسة وقراءة البيانات بأسلوب غير كمي (ملاحظة وتحليل المواقف والصور والوثائق)',
+         'عندما يبدأ الباحث من البيانات والمشاهدات ليصل لنتائج وتظهر الفرضيات أثناء وبعد التحليل',
+         'اختيار الأفراد القادرين والراغبين والموثوق بهم أو الرواد في مجال تخصصهم'
+       ],
+       exp:'من شريحتي 3 و4 في 4.pptx.'},
+
+      // ==================== كتابة خطة البحث (16 محورًا) ====================
+      {id:'p-1', topic:'proposal', type:'term', highYield:true, source:'خطة البحث • محور 1 + امتحان سابق',
+       q:'وثيقة علمية موجزة (غالبًا 10–20 صفحة) يعرض فيها الباحث ماذا سيدرس ولماذا وكيف ومتى سينجزه، وهي مشروع بحثي مبرَّر يُعرض على مجلس القسم لإقراره.',
+       answers:['خطة البحث','مخطط البحث','البروبوزال','research proposal'],
+       exp:'وفي الامتحان السابق عُرّفت أيضًا بأنها: التصور المستقبلي المسبق لطريقة تنفيذ البحث (جمع المادة، معالجتها، عرض النتائج).'},
+      {id:'p-2', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 1-1',
+       q:'اذكر وظائف خطة البحث الأربعة:',
+       items:['وظيفة إقرارية (اعتماد الموضوع وتسجيله)','وظيفة تخطيطية (ضبط النطاق وتوزيع الجهد على الزمن)','وظيفة تقويمية (كشف الجدوى وإتاحة البيانات مبكرًا)','وظيفة تواصلية (إقناع المشرف واللجنة بأهمية البحث وجدته)'],
+       exp:'أربع وظائف محددة وممتازة لسؤال «أكمل»!'},
+      {id:'p-3', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 1-2 • مكرر امتحان',
+       q:'اذكر العناصر الرئيسية لمخطط/خطة البحث (اختر 5 على الأقل من أصل 15):',
+       items:[
+         'العنوان','المقدمة','مشكلة الدراسة','أهداف الدراسة','أسئلة الدراسة',
+         'أهمية الدراسة','الفروض والنموذج المقترح','المفاهيم والتعريفات الإجرائية',
+         'الإطار النظري والدراسات السابقة والفجوة','منهجية الدراسة',
+         'حدود الدراسة','الاعتبارات الأخلاقية','هيكل الدراسة','الجدول الزمني','المراجع والملاحق'
+       ],
+       exp:'طلب الامتحان السابق: «العناصر الرئيسية لمخطط البحث هي ..... و ..... و .....».'},
+      {id:'p-4', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 2-5',
+       q:'أي مما يلي ليس من معايير تقييم الفكرة البحثية (FINER)؟',
+       opts:['قابلة للتنفيذ (Feasible)','جديرة بالاهتمام (Interesting)','جديدة (Novel)','عشوائية (Random)'], ans:3,
+       exp:'FINER = Feasible (قابلة للتنفيذ)، Interesting (جديرة بالاهتمام)، Novel (جديدة)، Ethical (أخلاقية)، Relevant (ذات صلة).'},
+      {id:'p-5', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 2-5',
+       q:'اذكر معايير تقييم الفكرة البحثية الخمسة (FINER):',
+       items:['قابلة للتنفيذ (Feasible)','جديرة بالاهتمام (Interesting)','جديدة (Novel)','أخلاقية (Ethical)','ذات صلة (Relevant)'],
+       exp:'احفظ الاختصار FINER لتذكّر الخمسة فورًا في سؤال أكمل!'},
+      {id:'p-6', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 2-2',
+       q:'اذكر 5 من مصادر الحصول على الأفكار البحثية:',
+       items:[
+         'الأدبيات العلمية (فقرة البحوث المستقبلية Future Research)',
+         'الرسائل العلمية السابقة',
+         'الواقع المهني والميداني',
+         'التقارير والإحصاءات الرسمية (UN Tourism, WTTC...)',
+         'الاتجاهات الحديثة (الذكاء الاصطناعي، الاستدامة...)',
+         'المؤتمرات والندوات وورش العمل',
+         'النظريات القابلة للاختبار في سياق جديد',
+         'الإعلام ومنصات التواصل والمراجعات الإلكترونية',
+         'المشرف وفرق البحث',
+         'الخبرة الشخصية والتخصص البيني'
+       ],
+       exp:'ملف خطة البحث يذكر 10 مصادر رئيسية للأفكار البحثية.'},
+      {id:'p-7', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 2-3',
+       q:'من أدوات إدارة المراجع وتوثيقها آليًا:',
+       opts:['SPSS و AMOS','Zotero و Mendeley','NVivo و SmartPLS','Scopus و EKB'], ans:1,
+       exp:'Zotero و Mendeley لإدارة المراجع | Scopus و WoS و EKB قواعد بيانات | SPSS/AMOS/SmartPLS/NVivo للتحليل.'},
+      {id:'p-8', topic:'proposal', type:'term', highYield:true, source:'خطة البحث • محور 2-4',
+       q:'مراحل تضييق متتابعة تحوّل الفكرة من مجال الاهتمام العام ← موضوع أضيق ← ظاهرة محددة ← متغيرات ← مجتمع ومكان ← عنوان.',
+       answers:['قمع التضييق','التضييق التدريجي','التضييق التدريجي للفكرة البحثية'],
+       exp:'ظهر في كل من ملف خطة البحث وصورة خارطة الطريق.'},
+      {id:'p-9', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 3-3 • مكرر في نموذجين',
+       q:'ينبغي أن يتوفر في عنوان البحث الجيد الشروط التالية (اذكر 5 من أصل 9):',
+       items:[
+         'الدقة والتحديد','الشمول','الاختصار (12 إلى 20 كلمة)','الوضوح اللغوي',
+         'الحيادية (لا يجزم بنتيجة مسبقة)','الاتساق','قابلية القياس والبحث',
+         'الحداثة والأصالة','التضمين المكاني والمجتمعي'
+       ],
+       exp:'تكرر هذا السؤال حرفيًا في نموذجي الامتحانات السابقة (طلب 5 شروط)!'},
+      {id:'p-10', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 3-3',
+       q:'العدد المناسب عادةً لكلمات عنوان البحث الجيد هو:',
+       opts:['من 3 إلى 6 كلمات','من 12 إلى 20 كلمة','من 35 إلى 50 كلمة','أكثر من 60 كلمة'], ans:1,
+       exp:'الاختصار: يخلو من الحشو ويتراوح عادةً بين 12 و20 كلمة.'},
+      {id:'p-11', topic:'proposal', type:'tf', highYield:true, source:'خطة البحث • محور 3-3 و 3-5',
+       q:'العنوان «الأثر الإيجابي الكبير للتسويق الإلكتروني الناجح في تحسين صورة مصر» يُعد عنوانًا علميًا جيدًا.', ans:false,
+       exp:'خطأ: يخالف شرط «الحيادية» لأنه يجزم بالنجاح والأثر الإيجابي مسبقًا ويتضمن حكمًا.'},
+      {id:'p-12', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 3-2',
+       q:'اذكر خطوات صياغة عنوان البحث الخمسة بالترتيب:',
+       items:[
+         'تحديد المتغيرات الرئيسة (مستقل، تابع، وسيط إن وجد)',
+         'تحديد طبيعة العلاقة أو الهدف العام (أثر، علاقة، دور، تقييم، مقارنة، تصورات)',
+         'تحديد المجتمع (من؟) والمكان (أين؟) والزمن عند الحاجة',
+         'ترتيب العناصر في جملة واضحة وفق قالب مناسب',
+         'مراجعة العنوان على الأهداف والفروض للتأكد من اتساقه'
+       ],
+       exp:'من المحور الثالث 3-2.'},
+      {id:'p-13', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 4-2',
+       q:'اذكر العناصر الستة الأساسية لبناء «قمع المقدمة» من العام إلى الخاص:',
+       items:[
+         'أهمية القطاع أو الظاهرة',
+         'تقديم المتغيرات بإيجاز',
+         'ما تقوله الأدبيات إجمالًا',
+         'سياق الدراسة (المكان أو القطاع الفرعي)',
+         'التمهيد للمشكلة (نقطة الضعف أو الفجوة)',
+         'الانتقال إلى مشكلة الدراسة أو هدفها'
+       ],
+       exp:'تتراوح المقدمة عادة بين صفحة وصفحتين.'},
+      {id:'p-14', topic:'proposal', type:'term', highYield:true, source:'خطة البحث • محور 5-1 • مكرر في نموذجين',
+       q:'هي موقف غامض لا نجد له تفسيرًا محددًا، أو سؤال يحتاج إلى إجابة (أو فجوة بين ما هو كائن وما ينبغي أن يكون).',
+       answers:['مشكلة البحث','مشكلة الدراسة','المشكلة','المشكلة البحثية'],
+       exp:'ورد حرفيًا في نموذجي الامتحانات السابقة!'},
+      {id:'p-15', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 5-2',
+       q:'اذكر أركان المشكلة البحثية الجيدة الأربعة:',
+       items:['المؤشرات الواقعية','الفجوة المعرفية','الدراسة الاستطلاعية','التساؤل المحوري'],
+       exp:'ممتاز جدًا لسؤال «أكمل»! (وفي الامتحان السابق سأل أيضًا عن 3 عناصر لصياغة المشكلة، منها: العلاقة بين المتغيرات).'},
+      {id:'p-16', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 5-3',
+       q:'اذكر خطوات صياغة مشكلة الدراسة الخمسة:',
+       items:[
+         'عرض الظاهرة وسياقها بإيجاز',
+         'تقديم الأدلة الواقعية (تقارير، إحصاءات، شكاوى، مقابلات)',
+         'بيان ما قالته الأدبيات وما لم تتناوله (الفجوة)',
+         'إرفاق نتائج الدراسة الاستطلاعية إن وجدت',
+         'الختم بالتساؤل الرئيس أو بعبارة تحدد المشكلة بدقة'
+       ],
+       exp:'من المحور الخامس 5-3.'},
+      {id:'p-17', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 6-3',
+       q:'أي من الأفعال التالية يُفضّل استخدامه لصياغة هدف «سببي»؟',
+       opts:['الإلمام بـ','القضاء على','اختبار أثر / تحديد تأثير','الاطلاع على'], ans:2,
+       exp:'نتجنب «القضاء على / حل نهائيًا / الإثبات / إثبات تفوق / معرفة / الاطلاع / الإلمام» في الأهداف!'},
+      {id:'p-18', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 6-3',
+       q:'الفعل الذي يُتجنّب في صياغة الأهداف التحليلية/الارتباطية هو:',
+       opts:['تحليل','فحص','دراسة العلاقة','الإثبات'], ans:3,
+       exp:'نستخدم «الاختبار» بدل «الإثبات» في الأهداف العلمية.'},
+      {id:'p-19', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 6-2 • شبيه امتحان',
+       q:'من المبادئ والشروط التي يجب الاعتماد عليها عند صياغة أهداف البحث العلمي (اذكر 4 من 6):',
+       items:[
+         'تبدأ بفعل سلوكي قابل للقياس (قياس، تحديد، تحليل، اختبار، مقارنة، تقييم)',
+         'محددة وواضحة ولا تتضمن أكثر من فكرة في الهدف الواحد',
+         'قابلة للتحقيق في حدود الزمن والإمكانات والبيانات المتاحة',
+         'مرتبطة بالمشكلة مباشرة ومتسقة مع الأسئلة والفروض',
+         'مرتبة منطقيًا من الوصف إلى التحليل إلى الاختبار فالتوصية',
+         'لا تتضمن نتائج مسبقة ولا تُصاغ بأسلوب الوعد بحل شامل'
+       ],
+       exp:'سؤال «أكمل» رقم 6 في النموذج الثالث بالامتحان السابق كان نصًا عن مبادئ صياغة أهداف البحث!'},
+      {id:'p-20', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 7-2',
+       q:'اذكر أنواع الأسئلة البحثية الخمسة:',
+       items:['وصفية (قياس مستوى/وصف)','علاقة / ارتباط','سببية / تأثير','مقارنة (فروق بين فئات)','استكشافية (فهم ظاهرة جديدة)'],
+       exp:'من المحور السابع 7-2.'},
+      {id:'p-21', topic:'proposal', type:'tf', highYield:true, source:'خطة البحث • محور 7-3',
+       q:'يفضّل أن تكون أسئلة البحث أسئلةً إجابتها (نعم/لا) فقط في جميع أنواع الدراسات.', ans:false,
+       exp:'خطأ: ليست أسئلة إجابتها (نعم/لا) فقط، إلا في الأسئلة الاختبارية للفروض.'},
+      {id:'p-22', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 8',
+       q:'اذكر المستويات الثلاثة لأهمية الدراسة:',
+       items:['أهمية علمية (نظرية)','أهمية تطبيقية (مهنية)','أهمية مجتمعية / اقتصادية'],
+       exp:'الأهمية تجيب عن «لمن تفيد؟ وما إضافتها؟»، فلا تكرر الأهداف بصيغة مختلفة.'},
+      {id:'p-23', topic:'proposal', type:'term', highYield:true, source:'خطة البحث • محور 9-1 • مكرر في نموذجين',
+       q:'تفسير مبدئي أو توقع علمي (أو حلول مقترحة لمشكلة البحث وتخمينات لنتائج وتبعات متوقعة) لعلاقة بين متغيرين أو أكثر، يُصاغ بعبارة خبرية قابلة للاختبار الإحصائي.',
+       answers:['الفرض','الفرضية','الفروض','الفرضيات'],
+       exp:'ورد نصًا في نموذجي الامتحانات السابقة (سؤال 4).'},
+      {id:'p-24', topic:'proposal', type:'tf', highYield:true, source:'خطة البحث • محور 9-2 • مكرر امتحان',
+       q:'الفرضية الصفرية (H0) هي الفرضية التي تفترض عدم وجود علاقة أو أثر أو فروق بين المتغيرات.', ans:true,
+       exp:'صواب — ورد نصًا في الامتحان السابق (Q3 #8).'},
+      {id:'p-25', topic:'proposal', type:'tf', highYield:true, source:'خطة البحث • محور 9-1',
+       q:'تُستخدم الفروض الإحصائية بصورة أساسية في الدراسات الوصفية والنوعية والاستكشافية.', ans:false,
+       exp:'خطأ: تكتفي الوصفية والنوعية والاستكشافية بالأسئلة، وتُستخدم الفروض في الكمية السببية والارتباطية والمقارنة.'},
+      {id:'p-26', topic:'proposal', type:'compare', highYield:true, source:'خطة البحث • محور 9-2 • مكرر امتحان Q5 #3',
+       q:'ما الفرق بين الفرض الموجه (الاتجاهي) والفرض غير الموجه (غير الاتجاهي) والفرض الصفري (H0) والبديل (H1)؟',
+       headers:['نوع الفرض','المعنى والصياغة','مثال مختصر'],
+       rows:[
+         ['صفري (H0)','ينفي وجود علاقة أو أثر أو فروق ذات دلالة إحصائية','لا يوجد تأثير ذو دلالة إحصائية لجودة التجربة في رضا السائح'],
+         ['بديل (H1)','يثبت وجود علاقة أو أثر أو فروق ذات دلالة إحصائية','يوجد تأثير ذو دلالة إحصائية لجودة التجربة في رضا السائح'],
+         ['موجه / اتجاهي','يحدد اتجاه العلاقة (إيجابية أو سلبية)','يؤثر الرضا إيجابيًا في نية إعادة الزيارة'],
+         ['غير موجه / غير اتجاهي','يثبت الأثر أو العلاقة دون تحديد اتجاهها','يوجد تأثير للرضا في نية إعادة الزيارة']
+       ],
+       exp:'نزل نصًا في الامتحان السابق (Q5 #3 بقيمة 4 درجات)! وهناك أيضًا «فرض الفروق الديموغرافية».'},
+      {id:'p-27', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 9-3 • مكرر امتحان',
+       q:'من سمات وشروط صياغة الفرض الجيد (اذكر 4 من أصل 6):',
+       items:[
+         'قابل للاختبار إحصائيًا بالبيانات المتاحة',
+         'مشتق من نظرية أو دراسات سابقة وليس مجرد تخمين',
+         'يحدد المتغيرات بوضوح (المستقل والتابع)',
+         'يُصاغ بعبارة خبرية بسيطة دون ألفاظ ضبابية',
+         'متسق مع الأسئلة والأهداف (سؤال لكل فرض على الأقل)',
+         'لا يجمع أكثر من علاقة واحدة في صياغة واحدة'
+       ],
+       exp:'ورد هذا السؤال نصًا في النموذج الثالث (Q5 #8)!'},
+      {id:'p-28', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 9-4',
+       q:'اذكر خطوات تبرير الفرض من الأدبيات (3 خطوات):',
+       items:['ما أشارت إليه الأدبيات','ما تفسره النظرية','ما يتوقعه الباحث بناءً عليهما'],
+       exp:'لا يكفي كتابة الفرض، بل يجب تبريره بهذه الخطوات الثلاث.'},
+      {id:'p-29', topic:'proposal', type:'compare', highYield:true, source:'خطة البحث • محور 10-1',
+       q:'ما الفرق بين التعريف النظري والتعريف الإجرائي؟',
+       headers:['وجه المقارنة','التعريف النظري','التعريف الإجرائي'],
+       rows:[
+         ['المصدر والمضمون','مأخوذ من الأدبيات والمراجع العلمية، يعبّر عن المعنى العلمي العام','يوضح كيف سيقيس الباحث المفهوم تحديدًا (الأداة والمقياس والأبعاد والدرجات)'],
+         ['التوثيق / الصياغة','يوثَّق بمصدر محكّم (المؤلف، السنة)','يصاغ بواسطة الباحث ومقياسه ويرتبط بالاستبانة'],
+         ['موضع الذكر','يُذكر مرة واحدة غالبًا في الإطار النظري','يُذكر في خطة الدراسة وفي فصل المنهجية']
+       ],
+       exp:'مقارنة ذهبية متوقعة بقوة في سؤال «ما الفرق بين»!'},
+      {id:'p-30', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 11-1',
+       q:'النظرية التي تنص على أن «الرضا ناتج عن مقارنة الأداء المدرك بالتوقعات المسبقة» هي:',
+       opts:['نظرية السلوك المخطط (Ajzen, 1991)','نظرية عدم تطابق التوقعات (Oliver, 1980)','نموذج قبول التقنية (Davis, 1989)','نظرية الدفع والجذب (Push-Pull)'], ans:1,
+       exp:'احفظ أسماء النظريات وروادها وتطبيقها من المحور 11-1.'},
+      {id:'p-31', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 11-1',
+       q:'النظرية التي تفسر السلوك بالنية (الاتجاه، المعايير الذاتية، والتحكم المدرك) هي:',
+       opts:['نظرية السلوك المخطط (Ajzen, 1991)','نموذج قبول التقنية (Davis, 1989)','نموذج المثير والكائن والاستجابة (SOR)','نظرية التبادل الاجتماعي'], ans:0,
+       exp:'Ajzen (1991) — Theory of Planned Behavior (TPB).'},
+      {id:'p-32', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 11-1',
+       q:'وفق «نموذج قبول التقنية» (Davis, 1989)، يتحدد قبول التقنية بـ:',
+       opts:['الاتجاه والمعايير الذاتية','سهولة الاستخدام والمنفعة المدركة','الدفع والجذب','تبادل المنافع'], ans:1,
+       exp:'Davis (1989) — TAM: سهولة الاستخدام + المنفعة المدركة.'},
+      {id:'p-33', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 11-1',
+       q:'النموذج الذي ينص على أن مثيرات البيئة تؤثر في الحالة الداخلية للفرد فتنتج استجابة سلوكية هو:',
+       opts:['Push-Pull','SOR (المثير والكائن والاستجابة)','التبادل الاجتماعي','عدم تطابق التوقعات'], ans:1,
+       exp:'Stimulus – Organism – Response (SOR).'},
+      {id:'p-34', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 12-1',
+       q:'اذكر وظائف الدراسات السابقة الخمس:',
+       items:[
+         'بيان ما أنجزه الباحثون وما لم ينجزوه (تحديد الفجوة)',
+         'تبرير الفروض وبناء النموذج المقترح',
+         'الاستفادة من المقاييس والأدوات والمناهج السابقة',
+         'تجنب تكرار دراسات سبق إنجازها',
+         'مقارنة نتائج الدراسة الحالية بنتائجها لاحقًا في فصل المناقشة'
+       ],
+       exp:'من المحور الثاني عشر 12-1.'},
+      {id:'p-35', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 12-3',
+       q:'اذكر طرق عرض الدراسات السابقة الثلاث:',
+       items:['زمنية (من الأقدم للأحدث)','موضوعية / محاور (حسب المتغيرات — الأنسب غالبًا)','منهجية (حسب المنهج أو السياق)'],
+       exp:'وتُكتب كل دراسة في فقرة موجزة من 3 إلى 5 أسطر.'},
+      {id:'p-36', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 12-6',
+       q:'اذكر العناصر الثلاثة للتعليق النقدي على الدراسات السابقة:',
+       items:['أوجه الاتفاق','أوجه الاختلاف','أوجه الاستفادة'],
+       exp:'يجب أن ينتهي عرض الدراسات السابقة بتعليق نقدي لا يقل عن فقرة.'},
+      {id:'p-37', topic:'proposal', type:'term', highYield:true, source:'خطة البحث • محور 12-7',
+       q:'ما لم تجب عنه الدراسات السابقة أو أجابت عنه إجابات متضاربة أو قاصرة، وهي المبرر العلمي الحقيقي لإجراء الدراسة.',
+       answers:['الفجوة البحثية','فجوة بحثية','research gap','الفجوه البحثيه'],
+       exp:'تُصاغ الفجوة منها مشكلة الدراسة وأهميتها.'},
+      {id:'p-38', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 12-7',
+       q:'اذكر أنواع الفجوات البحثية السبعة (أو 5 منها في أكمل):',
+       items:[
+         'نظرية / معرفية (نقص في تفسير الظاهرة أو غياب نموذج)',
+         'سياقية / جغرافية (بلد أو مقصد أو قطاع لم يُختبر فيه)',
+         'متغيرات (غياب متغير وسيط أو معدّل مهم)',
+         'منهجية (اعتماد منهج معين وغياب غيره مثل المختلط)',
+         'تجريبية / نتائج متضاربة (تعارض نتائج الدراسات)',
+         'مجتمع / عينة (إغفال فئة مهمة)',
+         'زمنية (دراسات قديمة لم تعد تعكس الواقع)'
+       ],
+       exp:'من الجدول الكامل في المحور 12-7.'},
+      {id:'p-39', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 12-8',
+       q:'اذكر الخطوات الثلاث لصياغة الفجوة البحثية:',
+       items:['ما فعلوه (ما توصلت إليه الدراسات)','ما أغفلوه (ما قصرت فيه ونوع الفجوة)','ما سأفعله (كيف ستعالجها الدراسة الحالية)'],
+       exp:'«ما فعلوه — ما أغفلوه — ما سأفعله».'},
+      {id:'p-40', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-1',
+       q:'ما هي الفلسفة البحثية المرتبطة بالمنهج «المختلط» (الكمي + النوعي)؟',
+       opts:['الوضعية (Positivism)','التفسيرية (Interpretivism)','البراغماتية (Pragmatism)','التاريخية'], ans:2,
+       exp:'كمي = وضعية | نوعي = تفسيرية | مختلط = براغماتية.'},
+      {id:'p-41', topic:'proposal', type:'compare', highYield:false, source:'خطة البحث • محور 13-2',
+       q:'ما الفرق بين التصميم «المقطعي» والتصميم «الطولي» للدراسة؟',
+       headers:['التصميم','المعنى','الملاحظة'],
+       rows:[
+         ['مقطعي (Cross-sectional)','جمع البيانات في فترة زمنية محددة (لقطة واحدة)','الأشيع في رسائل الماجستير'],
+         ['طولي (Longitudinal)','تتبع الظاهرة عبر فترات زمنية متعددة','أطول وقتًا وتكلفةً، يرصد التغير عبر الزمن']
+       ],
+       exp:'وباقي التصاميم حسب الغرض: استكشافية، وصفية، سببية.'},
+      {id:'p-42', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-3',
+       q:'وفق معادلة كوكران للمجتمعات الكبيرة جدًا عند مستوى ثقة 95% (Z=1.96) وهامش خطأ 5% ونسبة p=q=0.5، يبلغ حجم العينة نحو:',
+       opts:['200 مفردة','300 مفردة','384 مفردة','500 مفردة'], ans:2,
+       exp:'(1.96² × 0.5 × 0.5) ÷ 0.05² = 0.9604 ÷ 0.0025 = 384.16 ≈ 384 مفردة.'},
+      {id:'p-43', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-3',
+       q:'في نمذجة المعادلات البنائية (SEM) والتحليل العاملي، تشترط الأدبيات غالبًا حدًا أدنى للعينة يبلغ:',
+       opts:['12 إلى 30 مفردة','30 مفردة كحد أقصى','200 مفردة فأكثر (أو 5–10 مفردات لكل عبارة)','50 مفردة دائمًا'], ans:2,
+       exp:'SEM: ≥ 200 مفردة أو 5–10 لكل عبارة | النوعية: التشبع النظري (12–30 مقابلة).'},
+      {id:'p-44', topic:'proposal', type:'term', highYield:true, source:'خطة البحث • محور 13-3',
+       q:'معيار تحديد حجم العينة في الدراسات النوعية ويعني التوقف عن جمع البيانات عند عدم ظهور معلومات جديدة (غالبًا 12–30 مقابلة).',
+       answers:['التشبع النظري','تشبع نظري','saturation'],
+       exp:'من المحور الثالث عشر 13-3.'},
+      {id:'p-45', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 13-4',
+       q:'اذكر أدوات جمع البيانات الخمس وخطوات تصميم الاستبانة:',
+       items:[
+         'أدوات جمع البيانات (5): الاستبانة، المقابلة شبه المنظمة، الملاحظة، تحليل المحتوى، البيانات الثانوية',
+         'اقتباس المقاييس من دراسات محكمة مع ذكر المصدر',
+         'الترجمة العكسية (Back-translation) عند الاقتباس من مقاييس أجنبية',
+         'التقسيم (ديموغرافية ثم المتغيرات) + مقياس ليكرت الخماسي',
+         'التحكيم من خبراء + دراسة استطلاعية على عينة صغيرة'
+       ],
+       exp:'من المحور 13-4.'},
+      {id:'p-46', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-5',
+       q:'الحد الأدنى المقبول غالبًا لمعامل الثبات «ألفا كرونباخ» هو:',
+       opts:['0.30','0.50','0.70','0.90'], ans:2,
+       exp:'ألفا كرونباخ للثبات ≥ 0.70 | متوسط التباين المستخرج AVE لصدق البناء ≥ 0.50.'},
+      {id:'p-47', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-5',
+       q:'يُختبر «الصدق الظاهري/المحتوى» من خلال:',
+       opts:['معامل ألفا كرونباخ','عرض الأداة على محكمين متخصصين','متوسط التباين المستخرج AVE','اختبار (ت)'], ans:1,
+       exp:'الظاهري/المحتوى = محكمون متخصصون | البناء = التحليل العاملي و AVE ≥ 0.50 | الثبات = ألفا كرونباخ ≥ 0.70 و CR.'},
+      {id:'p-48', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-6',
+       q:'لاختبار «الفروق» بين مجموعتين أو أكثر (مثل اختلاف نية الزيارة باختلاف الجنسية)، نستخدم:',
+       opts:['معامل ارتباط بيرسون','اختبار (ت) أو تحليل التباين ANOVA','التحليل الموضوعي Thematic Analysis','التكرارات فقط'], ans:1,
+       exp:'الوصف = تكرارات/متوسط/انحراف | الفروق = t-test / ANOVA | العلاقة = بيرسون/سبيرمان | التأثير = انحدار | وسيط/معقد = SEM | نوعي = Thematic Analysis.'},
+      {id:'p-49', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-6',
+       q:'يُستخدم أسلوب التحليل الموضوعي (Thematic Analysis - Braun & Clarke, 2006) وبرنامج NVivo في:',
+       opts:['تحليل البيانات الكمية البسيطة','اختبار الفروق الديموغرافية','تحليل البيانات النوعية','حساب معادلة كوكران'], ans:2,
+       exp:'استخلاص المحاور من المقابلات النوعية.'},
+      {id:'p-50', topic:'proposal', type:'term', highYield:true, source:'خطة البحث • محور 13-7',
+       q:'أداة لضبط الخطة تضمن أن لكل سؤال هدفًا يقابله وفرضًا يختبره وأداة تقيسه وأسلوبًا إحصائيًا يحلله.',
+       answers:['مصفوفة الاتساق','مصفوفه الاتساق'],
+       exp:'الأعمدة الخمسة: السؤال | الهدف | الفرض | الأداة/المقياس | أسلوب التحليل.'},
+      {id:'p-51', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 13-9',
+       q:'اذكر الاعتبارات الأخلاقية السبعة في البحث العلمي (أو 4 في أكمل):',
+       items:[
+         'الموافقة المستنيرة','الطوعية (حق الانسحاب)','السرية وإخفاء الهوية',
+         'عدم الإضرار','حفظ البيانات بأمان','الأمانة العلمية (توثيق ومنع الانتحال)','الموافقات الرسمية'
+       ],
+       exp:'من المحور 13-9.'},
+      {id:'p-52', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 14-1',
+       q:'اذكر أنواع حدود الدراسة الأربعة:',
+       items:['حدود موضوعية (المتغيرات والأبعاد)','حدود بشرية (الفئة المدروسة)','حدود مكانية (النطاق الجغرافي)','حدود زمنية (فترة جمع البيانات)'],
+       exp:'من المحور 14-1 — سؤال أكمل كلاسيكي!'},
+      {id:'p-53', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 14-2',
+       q:'يتراوح طول الملخص الموجز لخطة البحث عادةً بين:',
+       opts:['20–50 كلمة و1–2 كلمة مفتاحية','150–250 كلمة و4–6 كلمات مفتاحية','500–800 كلمة و10 كلمات مفتاحية','صفحتين كاملتين'], ans:1,
+       exp:'الملخص = 150–250 كلمة + 4 إلى 6 كلمات مفتاحية.'},
+      {id:'p-54', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 14-3',
+       q:'اذكر فصول هيكل الدراسة الخمسة المتوقعة:',
+       items:[
+         'الفصل الأول: الإطار العام للدراسة (مقدمة، مشكلة، أهداف، أسئلة، أهمية، حدود)',
+         'الفصل الثاني: الإطار النظري والدراسات السابقة وبناء الفروض',
+         'الفصل الثالث: منهجية الدراسة (منهج، عينة، أدوات، صدق وثبات)',
+         'الفصل الرابع: تحليل البيانات واختبار الفروض ومناقشة النتائج',
+         'الفصل الخامس: الخلاصة والتوصيات وحدود الدراسة وبحوث مستقبلية'
+       ],
+       exp:'من المحور 14-3.'},
+      {id:'p-55', topic:'proposal', type:'tf', highYield:true, source:'خطة البحث • محور 14-5 و 15',
+       q:'تُكتب خطة البحث بصيغة الماضي وباستخدام الضمير الأول المتكرر («أنا أعتقد / قمت بـ»).', ans:false,
+       exp:'خطأ: تُكتب بصيغة غير شخصية موضوعية («تهدف الدراسة»، «يفترض الباحث») وبصيغة المستقبل أو المضارع في الإجراءات لأنها لم تُنجز بعد.'},
+      {id:'p-56', topic:'proposal', type:'tf', highYield:false, source:'خطة البحث • محور 14-5',
+       q:'وفق نمط APA (الإصدار السابع)، تتضمن قائمة المراجع جميع المصادر التي قرأها الباحث حتى لو لم يُستشهد بها في المتن.', ans:false,
+       exp:'خطأ: تتضمن المصادر «المستشهد بها في الخطة فقط» وتُرتب هجائيًا.'},
+      {id:'p-57', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 13-1 • مكرر امتحان',
+       q:'يجب أن تتوافر العناصر التالية في منهجية البحث (اذكر 4 رئيسية):',
+       items:[
+         'المنهج البحثي وفلسفته وتصميم الدراسة',
+         'مجتمع الدراسة والعينة وطريقة سحبها وحجمها',
+         'أدوات جمع البيانات وخطوات تصميمها',
+         'إجراءات الصدق والثبات',
+         'أساليب التحليل الإحصائي (والاعتبارات الأخلاقية)'
+       ],
+       exp:'ورد سؤال نصي في النموذج الثالث (Q5 #4): «يجب أن تتوافر العناصر التالية في منهجية البحث .....».'},
+      {id:'p-58', topic:'proposal', type:'term', highYield:true, source:'خطة البحث • محور 13-8',
+       q:'أسلوب للتأكد من مصداقية التحليل النوعي عن طريق عرض النتائج المفسرة على المشاركين أنفسهم لمراجعتها.',
+       answers:['تحقق المشاركين','member checking','التحقق من المشاركين'],
+       exp:'مع «مراجعة الأقران» لضمان المصداقية في البحث النوعي.'},
+      {id:'p-59', topic:'proposal', type:'term', highYield:true, source:'خطة البحث • محور 13-4',
+       q:'إجراء لترجمة استبانة مقتبسة من مقياس أجنبي إلى العربية ثم إعادة ترجمتها للأجنبية لضمان دقة المعنى.',
+       answers:['الترجمة العكسية','ترجمة عكسية','back translation','back-translation'],
+       exp:'من خطوات تصميم الاستبانة في المحور 13-4.'},
+
+      // ==================== خارطة الطريق ====================
+      {id:'r-1', topic:'roadmap', type:'mcq', highYield:true, source:'خارطة الطريق (Infographic)',
+       q:'التدرج الصارم لبناء أداة القياس (الاستبيان) بأسلوب علمي هو:',
+       opts:[
+         'صياغة العبارات ← المؤشرات ← الأبعاد ← المتغير',
+         'تحديد المتغير ← الأبعاد ← المؤشرات ← صياغة عبارات الاستبيان',
+         'الأبعاد ← المتغير ← صياغة العبارات ← المؤشرات',
+         'المؤشرات ← المتغير ← الأبعاد ← صياغة العبارات'
+       ], ans:1,
+       exp:'موضح حرفيًا في المرحلة الثانية من خارطة الطريق المرفقة!'},
+      {id:'r-2', topic:'roadmap', type:'list', highYield:true, source:'خارطة الطريق (Infographic)',
+       q:'اذكر خطوات المرحلة الأولى في خارطة طريق إعداد خطة البحث (التدرج من الفكرة إلى صياغة المشكلة):',
+       items:[
+         'التضييق التدريجي للفكرة البحثية (من عام إلى نقطة قابلة للدراسة والقياس)',
+         'صياغة عنوان معبر وتحديد المتغيرات (المستقل والتابع والمجال التطبيقي)',
+         'تحويل المشكلة إلى أسئلة محددة أو فروض قابلة للاختبار الإحصائي'
+       ],
+       exp:'المرحلة الأولى من خارطة الطريق المرفقة.'},
+      {id:'r-3', topic:'roadmap', type:'list', highYield:true, source:'خارطة الطريق (Infographic)',
+       q:'اذكر حلقات السلسلة الترابطية والتكاملية بين عناصر خطة البحث العلمي (3 حلقات):',
+       items:[
+         'العنوان والمشكلة (تحديد الموضوع والتعريف بالمتغيرات المستقلة والتابعة)',
+         'الأسئلة والفروض (تحديد غاية الدراسة وما يسعى الباحث لاختباره)',
+         'المنهج والتحليل (اختيار الأدوات الإحصائية المناسبة للإجابة عن الأسئلة)'
+       ],
+       exp:'الجزء الأوسط من خارطة الطريق المرفقة.'},
+      {id:'r-4', topic:'roadmap', type:'tf', highYield:true, source:'خارطة الطريق (Infographic)',
+       q:'يتم اختيار المنهج والعينة والاختبار الإحصائي عشوائيًا بغض النظر عن طبيعة الأسئلة والمتغيرات.', ans:false,
+       exp:'خطأ: التوافق المنطقي بين المنهج والتحليل يعني اختيارها بناءً على طبيعة الأسئلة والمتغيرات.'},
+
+      // ==================== إضافات تغطية شاملة 99% — المحاضرة 1 ====================
+      {id:'l1-33', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت أكمل 2',
+       q:'في البحث العلمي، تضمن خاصية «الموضوعية» عدم تأثير ______ على النتائج.',
+       opts:['التحيزات الشخصية','الأدلة المنهجية','المتغيرات التابعة','الاستبيانات'], ans:0,
+       exp:'من شيت أكمل #2: في البحث العلمي، الموضوعية تضمن ألا تؤثر «التحيزات الشخصية» على النتائج.'},
+      {id:'l1-34', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت أكمل 3',
+       q:'المنهج الوصفي يُستخدم لدراسة الحالات الحالية ______ بالمتغيرات.',
+       opts:['مع التلاعب الكامل','دون التلاعب','مع حذف','مع تعمد تشويه'], ans:1,
+       exp:'من شيت أكمل #3: دراسة الحالات الحالية «دون التلاعب» بالمتغيرات (عكس التجريبي الذي يتلاعب بها).'},
+      {id:'l1-35', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت أكمل 6',
+       q:'يهدف البحث العلمي إلى الوصول إلى المعرفة (الاستنتاجات) بناءً على ______ التي تم جمعها بشكل منهجي.',
+       opts:['الآراء الشخصية','الأدلة','التخمينات العشوائية','الصدفة'], ans:1,
+       exp:'من شيت أكمل #6 حرفيًا.'},
+      {id:'l1-36', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت أكمل 8',
+       q:'دور الباحث يشمل جمع وتحليل ______ للإجابة على أسئلة البحث.',
+       opts:['البيانات','المعتقدات المسبقة','الشائعات','التصورات الشخصية فقط'], ans:0,
+       exp:'من شيت أكمل #8 حرفيًا.'},
+      {id:'l1-37', topic:'lec1', type:'mcq', highYield:true, source:'المحاضرة 1 • شيت أكمل 9',
+       q:'أحد المخاطر الأساسية في البحث العلمي هو إدخال ______ التي قد تشوه النتائج.',
+       opts:['الموضوعية','التحيزات','الدقة','الأدلة الكافية'], ans:1,
+       exp:'من شيت أكمل #9 حرفيًا.'},
+      {id:'l1-38', topic:'lec1', type:'tf', highYield:false, source:'المحاضرة 1 • شيت مقالي 3',
+       q:'تجاهل الأدلة المضادة للفرضيات لا يُعد من المخاطر التي تواجه البحث العلمي.', ans:false,
+       exp:'خطأ (نفي): تجاهل الأدلة المضادة للفرضيات من المخاطر السبع الأساسية لأنه يعيق اكتشاف الحقيقة.'},
+      {id:'l1-39', topic:'lec1', type:'tf', highYield:false, source:'المحاضرة 1 • شيت مقالي 3',
+       q:'التقيد بنماذج تفكير جامدة وعدم قبول النتائج الجديدة يُعد من مخاطر البحث العلمي.', ans:true,
+       exp:'صواب — النقطة الرابعة من المخاطر السبع في شيت المحاضرة الأولى.'},
+      {id:'l1-40', topic:'lec1', type:'tf', highYield:false, source:'المحاضرة 1 • شيت مقالي 4',
+       q:'في منهج المسح، تُستخدم «السجلات والوثائق» لتحليل المعلومات الموجودة مسبقًا.', ans:true,
+       exp:'صواب — الاستبيانات (مكتوبة)، المقابلات (مباشرة)، الملاحظات (بيئة طبيعية)، السجلات والوثائق (معلومات موجودة مسبقًا).'},
+      {id:'l1-41', topic:'lec1', type:'term', highYield:true, source:'امتحان سابق • Q4 #7 (توضيح مهم)',
+       q:'وفق صياغة الامتحان السابق: «يفهم عادة على أنه السبب الذي من أجله قام الباحث ببحثه» — ما المصطلحان المتقاربان هنا في المنهج؟ (اكتب أحدهما)',
+       answers:['أهمية البحث','اهمية البحث','أهداف البحث','اهداف البحث','الهدف','الأهمية'],
+       exp:'ملاحظة ذهبية: تكرر السؤال في نموذجي الامتحانات السابقة وتلخبط فيه الطالب بين «أهمية البحث» (السبب/لمن يفيد) و«أهداف البحث» (ما أريد تحقيقه) — راجع الصياغة الحرفية في محاضرتك الأصلية.'},
+
+      // ==================== إضافات تغطية شاملة 99% — المجتمع والعينات (3.pptx) ====================
+      {id:'s-32', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 2',
+       q:'متى يجب على الباحث تحديد مجتمع الدراسة (Population Study)؟',
+       opts:['قبل تحديد مشكلة البحث','بعد تحديد مشكلة البحث وفرضياته وقبل تحديد أداة القياس أو جمع المعلومات','بعد الانتهاء من تحليل البيانات','في فصل التوصيات فقط'], ans:1,
+       exp:'ورد نصًا في شريحة 2 من 3.pptx.'},
+      {id:'s-33', topic:'samples', type:'tf', highYield:true, source:'3.pptx شريحة 3',
+       q:'زيادة أفراد العينة تزيد من إمكانية تمثيلها لسمات المجتمع مما يساعد في رفض الفرضية التي لا تتفق مع هذه السمات.', ans:true,
+       exp:'صواب — نص حرفي من شريحة 3 في 3.pptx.'},
+      {id:'s-34', topic:'samples', type:'list', highYield:true, source:'3.pptx شريحة 13',
+       q:'اذكر خطوات اختيار العينة المنتظمة (Systematic Sample) بالترتيب (4 خطوات):',
+       items:[
+         'حصر عناصر المجتمع وإعطاء أرقام متسلسلة لكل عنصر',
+         'قسمة عدد عناصر المجتمع على العدد المطلوب للعينة لإيجاد «طول فترة الاختيار»',
+         'اختيار رقم عشوائي أصغر من طول فترة الاختيار ليكون تسلسل أول عنصر',
+         'إضافة طول الفترة على تسلسل العنصر الأول للحصول على العنصر الثاني وهكذا حتى اكتمال العينة'
+       ],
+       exp:'مهم جدًا للفهم والمسائل الحسابية من شريحة 13 في 3.pptx.'},
+      {id:'s-35', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 16 (مثال 1)',
+       q:'مجتمع جامعي مكون من 3000 طالب: سنة أولى (700)، ثانية (800)، ثالثة (700)، رابعة (600)، دراسات عليا (200). ما نسبة طبقة «السنة الثانية»؟',
+       opts:['20%','23.3%','26.7%','30%'], ans:2,
+       exp:'800 ÷ 3000 = 0.2667 ≈ 26.7% (أعلى نسبة في الجدول).'},
+      {id:'s-36', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 17–18 (مثال 2)',
+       q:'مجتمع من 3 طبقات: عليا (1000)، وسطى (4000)، دنيا (5000) — الإجمالي 10,000. لو المطلوب عينة طبقية نسبية حجمها 1000 شخص، كم يكون عدد أفراد الطبقة «الدنيا» في العينة؟',
+       opts:['50','100','400','500'], ans:3,
+       exp:'نسبة الدنيا = 5000 ÷ 10000 = 50% ← عددها في عينة 1000 = 500 (وفي عينة 100 = 50).'},
+      {id:'s-37', topic:'samples', type:'mcq', highYield:false, source:'3.pptx شريحة 17–18 (مثال 2)',
+       q:'في المثال السابق (عليا 1000، وسطى 4000، دنيا 5000)، لو المطلوب عينة طبقية حجمها 100 شخص (كما في جدول الحل بشريحة 18)، فكم نصيب الطبقات الثلاث بالترتيب؟',
+       opts:['10 و40 و50','20 و30 و50','100 و400 و500','25 و25 و50'], ans:0,
+       exp:'تنبيه: نص شريحة 17 قال 1000 شخص وجدول شريحة 18 حلّها على 100 شخص (10، 40، 50). طبق النسب (10%، 40%، 50%) على الحجم المطلوب في الامتحان.'},
+      {id:'s-38', topic:'samples', type:'list', highYield:true, source:'3.pptx شريحة 19',
+       q:'اذكر أهم سببين لاستخدام العينة العنقودية (Cluster Sample):',
+       items:[
+         'لتسهيل الالتقاء بأفراد العينة المدروسة',
+         'عدم تعطيل العملية التربوية في المدارس بسبب أخذ العينة من الصفوف لإجراء التجارب'
+       ],
+       exp:'السببان المذكوران نصًا في شريحة 19 من 3.pptx.'},
+      {id:'s-39', topic:'samples', type:'tf', highYield:false, source:'3.pptx شريحة 23',
+       q:'العينة القصدية (الغرضية) تُعد ممثلة لكافة وجهات النظر لكنها فقيرة بالمعلومات.', ans:false,
+       exp:'خطأ (عكس الجملة): هي «غير ممثلة لكافة وجهات النظر» لكنها «أساس متين للتحليل العلمي ومصدر ثري للمعلومات».'},
+      {id:'s-40', topic:'samples', type:'mcq', highYield:false, source:'3.pptx شريحة 24',
+       q:'تُستخدم العينة الحصصية (Quota Sample) بكثرة في:',
+       opts:['التجارب الكيميائية المتجانسة','دراسة الرأي العام والدراسات التربوية والاجتماعية','التعداد السكاني الشامل','فحص صلاحية الأدوية فقط'], ans:1,
+       exp:'نص شريحة 24 من 3.pptx.'},
+      {id:'s-41', topic:'samples', type:'compare', highYield:true, source:'3.pptx شريحة 26',
+       q:'ما أثر اختيار عينة صغيرة جدًا مقابل عينة كبيرة جدًا؟',
+       headers:['حجم العينة','النتيجة / العيب'],
+       rows:[
+         ['عينة صغيرة الحجم','قد يجعلها غير ممثلة لمجتمع الدراسة'],
+         ['عينة كبيرة جدًا','تؤدي إلى زيادة في التكاليف بشكل غير مبرر']
+       ],
+       exp:'من شريحة 26 في 3.pptx.'},
+      {id:'s-42', topic:'samples', type:'mcq', highYield:true, source:'3.pptx شريحة 30 (جدول الحجم)',
+       q:'وفق جدول Krejcie & Morgan (شريحة 30)، إذا كان حجم المجتمع الأصلي 550 مفردة، فإن حجم العينة المناسب هو:',
+       opts:['152','226','322','384'], ans:1,
+       exp:'راجع جدول شريحة 30 الكامل في تبويب «الملخص الشامل»: 550→226 | 650→242 | 900→269 | 1100→285 | 2000→322 | 6000→361 | 15000→375 | 75000→382 | 1,000,000→384.'},
+      {id:'s-43', topic:'samples', type:'mcq', highYield:false, source:'3.pptx شريحة 30 (جدول الحجم)',
+       q:'وفق جدول حجم العينة المناسب (شريحة 30)، إذا كان حجم المجتمع الأصلي 10 مفردات فقط، فإن حجم العينة المناسب هو:',
+       opts:['5','8','10','30'], ans:2,
+       exp:'المجتمع الصغير جدًا (10) نأخذه كاملًا (10). وعند 30 → 28 | عند 70 → 59.'},
+      {id:'s-44', topic:'samples', type:'mcq', highYield:false, source:'3.pptx شريحة 28',
+       q:'مثال «أخذ عينة من دم المريض وفحصها» يُستخدم لتوضيح أثر ______ على حجم العينة:',
+       opts:['حجم المجتمع','درجة الثقة','مدى تجانس مجتمع الدراسة','تلف العناصر'], ans:2,
+       exp:'دم المريض = مجتمع متجانس تمامًا (تكفي عينة صغيرة). طلاب الجامعة بكل كلياتها = غير متجانس (يتطلب عينة أكبر).'},
+
+      // ==================== إضافات تغطية شاملة 99% — الكمي والكيفي والأخطاء (4.pptx) ====================
+      {id:'q-21', topic:'quant_qual', type:'list', highYield:true, source:'4.pptx شرائح 5–6',
+       q:'اذكر شروط/حالات استخدام المدخل الكمي في البحث العلمي (3 نقاط):',
+       items:[
+         'توفر نظريات محددة وأدبيات سابقة ووضوح الظاهرة ومقاييس ثابتة وصادقة إحصائيًا',
+         'الهدف هو اختبار المتغيرات التجريبية والتحكم في المتغيرات الاعتراضية لتعميم النتائج والتنبؤ بها',
+         'تصميم الدراسة ووضع الفرضيات ووصف المتغيرات وأسلوب قياسها عند إعداد مشروع الدراسة وقبل جمع البيانات'
+       ],
+       exp:'ملخص كامل لشريحتي 5 و6 في 4.pptx.'},
+      {id:'q-22', topic:'quant_qual', type:'mcq', highYield:true, source:'4.pptx شريحة 7',
+       q:'عند مراجعة الوثائق، يهدف البحث النوعي للوصول إلى معلومات ______، بينما يهدف الكمي للوصول إلى معلومات ______.',
+       opts:['رقمية / تصنيفية','تصنيفية / رقمية','عشوائية / غير عشوائية','ثانوية / أولية'], ans:1,
+       exp:'البحث النوعي → معلومات تصنيفية | البحث الكمي → معلومات رقمية.'},
+      {id:'q-23', topic:'quant_qual', type:'tf', highYield:true, source:'4.pptx شريحة 12 (SmartArt)',
+       q:'إعداد المراجع بشكل صحيح لا يوثق فقط الأمانة العلمية بل يوثّق مناقشة الباحث لنتائجه عند مقارنتها باتفاقه أو اختلافه مع باحثين آخرين.', ans:true,
+       exp:'صواب — نصًا من SmartArt شريحة 12 في 4.pptx.'},
+      {id:'q-24', topic:'quant_qual', type:'tf', highYield:true, source:'4.pptx شريحة 13 (SmartArt)',
+       q:'الاعتماد على عمال أو مساعدين غير مؤهلين في أخذ العينات أو القراءات بدون إشراف الباحث يُعد من أخطاء مراجعة الدراسات السابقة.', ans:false,
+       exp:'خطأ (تبديل الفئة): يُعد من «أخطاء منهجية البحث» وليس من أخطاء مراجعة الدراسات السابقة.'},
+      {id:'q-25', topic:'quant_qual', type:'tf', highYield:false, source:'4.pptx شريحة 14 (SmartArt)',
+       q:'عدم كفاية كمية العينات لإجراء الاختبارات المطلوبة بالمختبر من أخطاء منهجية البحث.', ans:true,
+       exp:'صواب — من SmartArt شريحة 14 في 4.pptx.'},
+
+      // ==================== إضافات تغطية شاملة 99% — كتابة خطة البحث (DOCX) ====================
+      {id:'p-60', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 1-3',
+       q:'في المثال الرئيس: «أثر جودة تجربة السائح على رضاه ونيته لإعادة الزيارة»، يُعد «رضا السائح» متغيرًا:',
+       opts:['مستقلًا','وسيطًا','تابعًا','ضابطًا'], ans:1,
+       exp:'المستقل: جودة تجربة السائح | الوسيط: رضا السائح | التابع: نية إعادة الزيارة | الضابطة: الجنسية، العمر، عدد مرات الزيارة.'},
+      {id:'p-61', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 2-2',
+       q:'أهم فقرة في نهاية الأبحاث المحكّمة تساعد الباحث في استخلاص أفكار بحثية جديدة هي فقرة:',
+       opts:['الشكر والتقدير','البحوث المستقبلية (Future Research)','الملاحق','صفحة العنوان'], ans:1,
+       exp:'من جدول مصادر الأفكار البحثية في المحور 2-2.'},
+      {id:'p-62', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 2-3',
+       q:'أي مما يلي يُعد من قواعد البيانات العربية والمحلية؟',
+       opts:['SPSS','بنك المعرفة المصري (EKB) ودار المنظومة','Zotero و Mendeley','NVivo'], ans:1,
+       exp:'العالمية: Scopus, WoS, ScienceDirect, Emerald, Taylor & Francis, Wiley, Google Scholar | العربية: EKB ودار المنظومة.'},
+      {id:'p-63', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 2-5',
+       q:'اذكر الأخطاء الشائعة الأربعة عند اختيار الفكرة البحثية:',
+       items:[
+         'اختيار موضوع واسع جدًا لا يمكن إنجازه في مدة الماجستير',
+         'اختيار موضوع جذاب لكن بياناته غير متاحة أو يصعب الوصول لعينته',
+         'تكرار دراسة سابقة دون إضافة (نفس المتغيرات والمكان والمنهج)',
+         'اختيار الموضوع تقليدًا لموضوع رائج دون فهم متغيراته أو أدواته'
+       ],
+       exp:'من نهاية المحور الثاني 2-5.'},
+      {id:'p-64', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 3-4',
+       q:'قالب العنوان «تصورات/خبرات [فئة] نحو [ظاهرة]: دراسة نوعية» يناسب الدراسات:',
+       opts:['الكمية السببية','الوصفية الرقمية','النوعية (الاستكشافية)','التجريبية المخبرية'], ans:2,
+       exp:'قوالب العناوين الـ 7: أثر، دور وسيط/معدل، علاقة وارتباط، وصفية/واقع، مقارنة، تقييم، نوعية.'},
+      {id:'p-65', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 3-5',
+       q:'ما العيب الأساسي في العنوان: «السياحة في مصر»؟',
+       opts:['طويل جدًا ومليء بالإحصاءات','واسع جدًا؛ لا يحدد متغيرات ولا مجتمعًا ولا علاقة','يحتوي على اختصارات غامضة','يتضمن فرضًا صفريًا'], ans:1,
+       exp:'مقارنة بالعنوان الصحيح الذي يحدد المتغيرات والعلاقة والمجتمع والمكان.'},
+      {id:'p-66', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 4-1',
+       q:'تتراوح مقدمة خطة البحث عادةً بين:',
+       opts:['سطرين فقط','صفحة وصفحتين','عشر صفحات','خمس عشرة صفحة'], ans:1,
+       exp:'ولا ينبغي أن تتحول المقدمة إلى مراجعة أدبيات مطولة أو فصل نظري مصغّر.'},
+      {id:'p-67', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 4-2',
+       q:'اذكر 4 من الأخطاء الشائعة في كتابة المقدمة:',
+       items:[
+         'البدء بتاريخ السياحة عبر العصور دون ربطه بمتغيرات الدراسة',
+         'كتابة مقدمة إنشائية مليئة بعبارات عامة دون استشهادات علمية',
+         'ذكر إحصاءات غير موثقة أو قديمة دون مصدر',
+         'تكرار مشكلة الدراسة نصًا بدل التمهيد لها (أو الإطالة المفرطة)'
+       ],
+       exp:'من المحور الرابع 4-2.'},
+      {id:'p-68', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 5-4',
+       q:'اذكر معايير الحكم على جودة المشكلة البحثية (5 معايير):',
+       items:[
+         'مدعومة بأدلة واقعية وعلمية وليست رأيًا شخصيًا',
+         'محددة النطاق وقابلة للبحث والقياس في الوقت والموارد المتاحة',
+         'ذات أهمية علمية وعملية',
+         'تنطلق من فجوة حقيقية وليست تكرارًا لدراسة سابقة',
+         'تُصاغ بوضوح وبلغة غير غامضة أو متحيزة'
+       ],
+       exp:'من المحور الخامس 5-4.'},
+      {id:'p-69', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 5-4',
+       q:'اذكر الأخطاء الشائعة الخمسة في صياغة مشكلة الدراسة:',
+       items:[
+         'الاكتفاء بسرد مقدمة عامة دون تحديد المشكلة بدقة',
+         'صياغة المشكلة كسؤال بسيط يُجاب عنه من الأدبيات دون بحث ميداني',
+         'الاستناد إلى انطباعات شخصية بدل المؤشرات الموثقة',
+         'الخلط بين المشكلة والهدف أو بين المشكلة والمبرر',
+         'تضمين حلول أو توصيات مسبقة داخل المشكلة'
+       ],
+       exp:'من المحور الخامس 5-4.'},
+      {id:'p-70', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 6-3',
+       q:'الفعل الذي يُتجنب في صياغة الهدف «المقارن» هو:',
+       opts:['مقارنة','تحديد الفروق','إثبات تفوق','تحليل الفروق'], ans:2,
+       exp:'لأنه يجزم بالنتيجة مسبقًا ويخالف الحيادية.'},
+      {id:'p-71', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 6-3',
+       q:'أي من الأفعال التالية مناسب للهدف «التقييمي / النوعي»؟',
+       opts:['الحكم المطلق','استكشاف، فهم، استقصاء تصورات، تقييم','فرض حلول جاهزة','القضاء على'], ans:1,
+       exp:'من جدول الأفعال في المحور 6-3.'},
+      {id:'p-72', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 6-3',
+       q:'اذكر الأخطاء الشائعة الأربعة في صياغة الأهداف:',
+       items:[
+         'أهداف فضفاضة غير قابلة للقياس مثل «تطوير السياحة في مصر»',
+         'أهداف أكبر من نطاق الدراسة أو لا تقابلها أسئلة وفروض',
+         'جعل التوصيات هدفًا وحيدًا للدراسة',
+         'كثرة الأهداف الفرعية دون ضرورة مما يشتت الدراسة'
+       ],
+       exp:'من نهاية المحور السادس.'},
+      {id:'p-73', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 7-3',
+       q:'اذكر شروط الأسئلة البحثية الجيدة (6 شروط):',
+       items:[
+         'مشتقة من المشكلة وتغطي كل أبعادها',
+         'واضحة ومحددة وتتضمن المتغيرات والسياق',
+         'قابلة للإجابة بالبيانات التي سيتم جمعها',
+         'ليست إجابتها (نعم/لا) فقط إلا في الأسئلة الاختبارية للفروض',
+         'متسقة مع الأهداف (سؤال لكل هدف أو أكثر)',
+         'تبدأ بأدوات استفهام مناسبة: ما، هل، كيف، إلى أي مدى'
+       ],
+       exp:'من المحور السابع 7-3.'},
+      {id:'p-74', topic:'proposal', type:'tf', highYield:false, source:'خطة البحث • محور 8',
+       q:'في فقرة أهمية الدراسة، يُستحسن إعادة تكرار الأهداف نفسها بصيغة مختلفة.', ans:false,
+       exp:'خطأ: الأهمية تجيب عن «لمن تفيد؟ ولماذا؟» ولا تكرر الأهداف، ويجب تجنب المبالغة فيها.'},
+      {id:'p-75', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 9-2',
+       q:'الفرض «توجد فروق ذات دلالة إحصائية في نية إعادة الزيارة باختلاف جنسية السائح» يُصنَّف كفرض:',
+       opts:['صفري (H0)','فروق ديموغرافية','استكشافي','نوعي'], ans:1,
+       exp:'يختبر اختلاف المتغير باختلاف فئات المجتمع (الجنسية، العمر، عدد مرات الزيارة...).'},
+      {id:'p-76', topic:'proposal', type:'term', highYield:false, source:'خطة البحث • محور 9-5',
+       q:'شكل يُرفق بالفروض يوضح العلاقات المتوقعة بين المتغيرات المستقلة والوسيطة والتابعة والضابطة.',
+       answers:['النموذج المقترح','النموذج المفاهيمي','نموذج الدراسة'],
+       exp:'من المحور التاسع 9-5.'},
+      {id:'p-77', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 10-2',
+       q:'اذكر شروط التعريف الجيد لمفاهيم الدراسة (4 شروط):',
+       items:[
+         'يبدأ بتعريف من مصدر علمي معتبر مع الإشارة لأبرز أبعاده',
+         'يتضمن الإجراء الذي سيُقاس به المفهوم (مقياس، عدد عبارات، أبعاد)',
+         'يتسق مع طريقة استخدام المفهوم في الأهداف والفروض والنموذج',
+         'لا يخلط بين مفهومين متقاربين (مثل الرضا والولاء)'
+       ],
+       exp:'من المحور العاشر 10-2.'},
+      {id:'p-78', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 11-1',
+       q:'النظرية التي تنص على أن سفر السائح يتحدد بدوافع داخلية وعوامل جاذبة في المقصد هي:',
+       opts:['نظرية الدفع والجذب (Push-Pull)','نظرية التبادل الاجتماعي','نموذج قبول التقنية','نظرية السلوك المخطط'], ans:0,
+       exp:'Push-Pull Theory — دوافع داخلية (دفع) + عوامل جاذبة في المقصد (جذب).'},
+      {id:'p-79', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 11-1',
+       q:'النظرية التي تقوم على أن العلاقات تبنى على «تبادل المنافع المدركة بين الأطراف» هي:',
+       opts:['SOR','نظرية التبادل الاجتماعي','Push-Pull','عدم تطابق التوقعات'], ans:1,
+       exp:'تُستخدم لتفسير العلاقة بين العاملين والمنظمة السياحية.'},
+      {id:'p-80', topic:'proposal', type:'tf', highYield:false, source:'خطة البحث • محور 11-1',
+       q:'عند عرض النظريات في الإطار النظري، يُكتفى بالمصادر الثانوية دون مراجعة الأعمال التأسيسية الأصلية.', ans:false,
+       exp:'خطأ: تُراجع أصول النظريات والأعمال التأسيسية من المراجع الأصلية.'},
+      {id:'p-81', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 12-2 و 12-4',
+       q:'تُكتب كل دراسة سابقة عادةً في فقرة موجزة تتراوح بين ______ أسطر، ويُفضَّل أن تكون منشورة خلال آخر ______ سنوات (مع الإبقاء على التأسيسية).',
+       opts:['1–2 أسطر / 2 سنة','3–5 أسطر / 5–10 سنوات','10–15 سطرًا / 30 سنة','صفحة كاملة / 20 سنة'], ans:1,
+       exp:'وتتضمن: الباحث (السنة)، الهدف، العينة والمكان، المنهج والأداة، أهم النتائج.'},
+      {id:'p-82', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 12-2',
+       q:'اذكر خطوات البحث عن الدراسات السابقة الخمس:',
+       items:[
+         'تحديد الكلمات المفتاحية بالعربية والإنجليزية مع المرادفات',
+         'البحث في قواعد بيانات متعددة (Scopus, WoS, EKB...)',
+         'تطبيق معايير اختيار واضحة (الصلة، التحكيم، الحداثة 5–10 سنوات، جودة المنهج)',
+         'تسجيل البيانات في جدول (الباحث والسنة، الهدف، العينة، المنهج والأداة، النتائج، القصور)',
+         'تصنيف الدراسات بحسب المتغيرات أو المحاور وليس عشوائيًا'
+       ],
+       exp:'من المحور 12-2.'},
+      {id:'p-83', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 12-7',
+       q:'عندما «تتعارض نتائج الدراسات السابقة» في العلاقة نفسها، تُسمى الفجوة البحثية:',
+       opts:['فجوة جغرافية','فجوة تجريبية (نتائج متضاربة)','فجوة زمنية','فجوة مجتمع/عينة'], ans:1,
+       exp:'الفجوة التجريبية تعني تضارب النتائج (مثل تباين أثر الاستدامة على الأداء المالي).'},
+      {id:'p-84', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 12-7',
+       q:'عندما تهيمن الاستبانات وتغيب الدراسات ذات المنهج المختلط، تُسمى الفجوة:',
+       opts:['فجوة منهجية','فجوة زمنية','فجوة نظرية','فجوة متغيرات'], ans:0,
+       exp:'من أنواع الفجوات السبع في المحور 12-7.'},
+      {id:'p-85', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 12-8',
+       q:'اذكر الأخطاء الشائعة الخمسة في الدراسات السابقة والفجوة البحثية:',
+       items:[
+         'سرد الدراسات سردًا متتابعًا دون تحليل أو ربط أو تعليق',
+         'ادعاء «لا توجد دراسات سابقة» دون بحث منظم في قواعد البيانات',
+         'الاعتماد على دراسات قديمة أو غير محكّمة أو مصادر ثانوية',
+         'فجوة ضعيفة الأهمية (مجرد تغيير المكان دون مبرر نظري أو عملي)',
+         'عدم ربط الفجوة بالأهداف والفروض'
+       ],
+       exp:'من نهاية المحور الثاني عشر.'},
+      {id:'p-86', topic:'proposal', type:'compare', highYield:true, source:'خطة البحث • محور 13-1',
+       q:'ما الفرق بين الفلسفة الوضعية والتفسيرية والبراغماتية في منهجية البحث؟',
+       headers:['المنهج','الفلسفة','متى يُستخدم؟'],
+       rows:[
+         ['الكمي','الوضعية (Positivism)','قياس موضوعي واختبار فروض وعلاقات وتعميم النتائج'],
+         ['النوعي','التفسيرية (Interpretivism)','فهم المعاني والتصورات واستكشاف ظاهرة جديدة'],
+         ['المختلط','البراغماتية (Pragmatism)','جمع الأسلوبين للتحقق وتعميق الفهم']
+       ],
+       exp:'من جدول المحور 13-1.'},
+      {id:'p-87', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 13-2',
+       q:'اذكر تصاميم الدراسة الخمسة في منهجية البحث:',
+       items:['استكشافية (قلة المعرفة — غالبًا نوعية)','وصفية (لوصف الظاهرة وقياس مستواها)','سببية (لاختبار علاقات التأثير)','مقطعية (فترة زمنية محددة — الأشيع في الماجستير)','طولية (عبر فترات زمنية متعددة)'],
+       exp:'من المحور 13-2.'},
+      {id:'p-88', topic:'proposal', type:'term', highYield:false, source:'خطة البحث • محور 13-3',
+       q:'قائمة بمفردات مجتمع الدراسة يعتمد عليها الباحث في تحديد إمكانية استخدام العينة الاحتمالية أو غير الاحتمالية.',
+       answers:['اطار المعاينة','إطار المعاينة','اطار المعاينه','sampling frame'],
+       exp:'عند غياب إطار المعاينة (مثل السائحين)، يُلجأ غالبًا إلى عينة غير احتمالية.'},
+      {id:'p-89', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 13-4',
+       q:'المقياس الأكثر شيوعًا في عبارات الاستبانة المغلقة (من «غير موافق بشدة» إلى «موافق بشدة») هو:',
+       opts:['مقياس ليكرت الخماسي','مقياس كوكران','تحليل التباين ANOVA','معامل ألفا كرونباخ'], ans:0,
+       exp:'يُستخدم بصورة موحدة في الاستبانة الكمية.'},
+      {id:'p-90', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-5',
+       q:'يُختبر «صدق البناء» في الاستبانة من خلال:',
+       opts:['التحليل العاملي الاستكشافي والتوكيدي و AVE (≥ 0.50)','معامل ألفا كرونباخ فقط','الترجمة العكسية فقط','الجدول الزمني'], ans:0,
+       exp:'و«الثبات» يُختبر بمعامل ألفا كرونباخ (≥ 0.70) والثبات المركب (CR).'},
+      {id:'p-91', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-6',
+       q:'لقياس قوة واتجاه «العلاقة الارتباطية» بين متغيرين (مثل الجودة والرضا)، نستخدم عبر SPSS:',
+       opts:['معامل ارتباط بيرسون أو سبيرمان','اختبار (ت) فقط','التحليل الموضوعي','التكرارات فقط'], ans:0,
+       exp:'الوصف = تكرارات/متوسط/انحراف | الفروق = t-test/ANOVA | العلاقة = بيرسون/سبيرمان | التأثير = انحدار | وسيط = SEM (AMOS/SmartPLS) | نوعي = Thematic Analysis (NVivo).'},
+      {id:'p-92', topic:'proposal', type:'mcq', highYield:true, source:'خطة البحث • محور 13-6',
+       q:'البرنامجان المستخدمان لنمذجة المعادلات البنائية (CB-SEM أو PLS-SEM) هما:',
+       opts:['Zotero و Mendeley','AMOS و SmartPLS','NVivo و Word','Excel و PowerPoint'], ans:1,
+       exp:'AMOS / SmartPLS للـ SEM | SPSS للوصف والفروق والارتباط والانحدار | NVivo للتحليل النوعي.'},
+      {id:'p-93', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 13-7',
+       q:'اذكر الأعمدة الخمسة في «مصفوفة الاتساق»:',
+       items:['السؤال','الهدف','الفرض','الأداة / المقياس','أسلوب التحليل'],
+       exp:'تضمن الترابط التام من المشكلة إلى التحليل.'},
+      {id:'p-94', topic:'proposal', type:'tf', highYield:false, source:'خطة البحث • محور 13-8',
+       q:'تتأكد مصداقية التحليل النوعي عبر «مراجعة الأقران» و«تحقق المشاركين (Member checking)».', ans:true,
+       exp:'صواب — من مثال منهجية الدراسة النوعية في المحور 13-8.'},
+      {id:'p-95', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 14-4',
+       q:'اذكر المراحل الخمس للجدول الزمني في خطة البحث (مدته 12 شهرًا في المثال):',
+       items:[
+         'مراجعة الأدبيات وبناء الإطار النظري (شهر 1–3)',
+         'تصميم الأداة والدراسة الاستطلاعية (شهر 4–5)',
+         'جمع البيانات الميدانية (شهر 6–8)',
+         'تحليل البيانات وكتابة النتائج (شهر 9–11)',
+         'المراجعة وكتابة النسخة النهائية (شهر 12)'
+       ],
+       exp:'من المحور 14-4.'},
+      {id:'p-96', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 14-6',
+       q:'اذكر الملاحق الأربعة المتوقعة في نهاية خطة البحث:',
+       items:[
+         'نسخة من الاستبانة أو دليل المقابلة',
+         'استمارة الموافقة المستنيرة وخطاب تسهيل المهمة',
+         'جدول المقاييس المقتبسة ومصادرها',
+         'قائمة المحكمين (إن وجدت)'
+       ],
+       exp:'من المحور 14-6.'},
+      {id:'p-97', topic:'proposal', type:'list', highYield:false, source:'خطة البحث • محور 15',
+       q:'اذكر أهم قواعد أسلوب الكتابة الأكاديمية لخطة البحث (اختر 5 من 8):',
+       items:[
+         'الصيغة الموضوعية غير الشخصية','التوقيت الزمني (مستقبل أو مضارع للإجراءات)',
+         'فقرة لكل فكرة (جملة رئيسة + دعم + ربط)','الروابط المنطقية (غير أن، ومن ثم، بينما)',
+         'الدقة والإيجاز وتجنب الحشو','التوثيق وتجنب الاقتباس الحرفي الطويل',
+         'الاتساق وتوحيد المصطلحات','التنسيق وترقيم الجداول والأشكال'
+       ],
+       exp:'من المحور الخامس عشر.'},
+      {id:'p-98', topic:'proposal', type:'list', highYield:true, source:'خطة البحث • محور 16-1',
+       q:'اذكر 5 من الأخطاء الشائعة العامة في خطط البحث (من أصل 8):',
+       items:[
+         'عدم الاتساق بين العنوان والمشكلة والأسئلة والأهداف والفروض',
+         'مشكلة غير مدعومة بأدلة ودراسة استطلاعية وفجوة موثقة',
+         'اختيار أسلوب إحصائي لا يناسب الفروض أو طبيعة البيانات',
+         'تجاهل التبرير المنهجي للعينة وأثره على تعميم النتائج',
+         'نسخ الدراسات السابقة دون تحليل أو ربط بالمتغيرات',
+         'الاعتماد على مراجع قديمة أو غير محكمة أو غير موثقة بنمط واضح',
+         'إغفال الاعتبارات الأخلاقية وحدود الدراسة والجدول الزمني الواقعي',
+         'الأخطاء اللغوية والطباعية وضعف التنسيق'
+       ],
+       exp:'من المحور السادس عشر 16-1.'},
+      {id:'p-99', topic:'proposal', type:'mcq', highYield:false, source:'خطة البحث • محور 14-5',
+       q:'الطريقة الصحيحة لتوثيق دراسة «Ajzen» عام 1991 داخل متن خطة البحث بنمط APA 7 هي:',
+       opts:['(Ajzen, 1991)','[Ajzen - page 1]','(Theory of Planned Behavior)','(1991, Ajzen, vol 50)'], ans:0,
+       exp:'أو «أشار أجزن (1991)»، وفي قائمة المراجع تُرتب المصادر هجائيًا.'},
+      {id:'p-100', topic:'proposal', type:'mcq', highYield:true, source:'امتحان سابق • Q5 #7',
+       q:'عند صياغة مشكلة الدراسة لابد أن تبرز العبارة أو التساؤل ثلاثة عناصر أساسية هي: متغيرات الدراسة، والمجتمع/المكان، و:',
+       opts:['الجدول الزمني','العلاقة بين المتغيرات','قائمة المراجع','توصيات الباحث'], ans:1,
+       exp:'ورد حرفيًا في النموذج الثالث (Q5 #7): «..... ، ..... ، العلاقة بين المتغيرات».'}
+    ];
+
+    // =========================================================================
+    // 2) STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'research_methods_exam_state_v1';
+    let state = {
+      mastered: {},   // id -> true
+      wrong: {},      // id -> count
+      attempts: {},   // id -> count
+      streak: 0,
+      bestStreak: 0
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === 'object') state = { ...state, ...saved };
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function normalizeAr(s) {
+      return (s || '')
+        .toString()
+        .trim()
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '') // remove tashkeel
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function stripAl(s) {
+      return s.split(' ').map(w => (w.startsWith('ال') && w.length > 3 ? w.slice(2) : w)).join(' ');
+    }
+    function checkTermMatch(userInput, validAnswers) {
+      const u = normalizeAr(userInput);
+      if (!u) return false;
+      const uNoAl = stripAl(u);
+      return validAnswers.some(a => {
+        const na = normalizeAr(a);
+        const naNoAl = stripAl(na);
+        return u === na || uNoAl === naNoAl || (u.length >= 4 && na.includes(u) && u.length >= na.length * 0.72);
+      });
+    }
+
+    // Practice filters
+    let activeTopic = 'all';
+    let activeType = 'all';
+    let highYieldOnly = false;
+    let wrongOnly = false;
+    let currentQ = null;
+    let lastQId = null;
+    let cooldownQueue = []; // recently wrong question IDs to revisit soon
+    let answeredCurrent = false;
+
+    function getFilteredPool(includeMastered = false) {
+      return QUESTIONS.filter(q => {
+        if (activeTopic !== 'all' && q.topic !== activeTopic) return false;
+        if (activeType !== 'all' && q.type !== activeType) return false;
+        if (highYieldOnly && !q.highYield) return false;
+        if (wrongOnly && !state.wrong[q.id]) return false;
+        if (!includeMastered && state.mastered[q.id]) return false;
+        return true;
+      });
+    }
+
+    function updateHeaderStats() {
+      const total = QUESTIONS.length;
+      const masteredCount = QUESTIONS.filter(q => state.mastered[q.id]).length;
+      const wrongCount = QUESTIONS.filter(q => state.wrong[q.id] && !state.mastered[q.id]).length;
+      const pct = total ? Math.round((masteredCount / total) * 100) : 0;
+      document.getElementById('totalCountBadge').textContent = `${total} سؤال شامل`;
+      document.getElementById('statMastered').textContent = `${masteredCount} / ${total}`;
+      document.getElementById('statPct').textContent = `${pct}%`;
+      document.getElementById('statWrong').textContent = `${wrongCount}`;
+      document.getElementById('statStreak').textContent = `${state.streak} 🔥`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+    }
+
+    function recordAnswer(q, isCorrect) {
+      state.attempts[q.id] = (state.attempts[q.id] || 0) + 1;
+      if (isCorrect) {
+        state.mastered[q.id] = true;
+        delete state.wrong[q.id];
+        state.streak += 1;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        cooldownQueue = cooldownQueue.filter(id => id !== q.id);
+      } else {
+        delete state.mastered[q.id];
+        state.wrong[q.id] = (state.wrong[q.id] || 0) + 1;
+        state.streak = 0;
+        if (!cooldownQueue.includes(q.id)) cooldownQueue.push(q.id);
+      }
+      saveState();
+      updateHeaderStats();
+    }
+
+    function pickNextQuestion() {
+      const pool = getFilteredPool(false);
+      if (pool.length === 0) {
+        currentQ = null;
+        renderPractice();
+        return;
+      }
+      // Prioritize previously wrong items when pool has > 1 item
+      const wrongInPool = pool.filter(q => state.wrong[q.id] && q.id !== lastQId);
+      if (wrongInPool.length > 0 && Math.random() < 0.45) {
+        currentQ = wrongInPool[Math.floor(Math.random() * wrongInPool.length)];
+      } else {
+        const candidates = pool.length > 1 ? pool.filter(q => q.id !== lastQId) : pool;
+        currentQ = candidates[Math.floor(Math.random() * candidates.length)];
+      }
+      lastQId = currentQ.id;
+      answeredCurrent = false;
+      renderPractice();
+    }
+
+    function escapeHtml(str) {
+      return (str || '').toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 3) RENDER PRACTICE TAB
+    // =========================================================================
+    function renderPractice() {
+      const stage = document.getElementById('practiceStage');
+      const totalInFilter = getFilteredPool(true).length;
+      const remainingInFilter = getFilteredPool(false).length;
+      const doneInFilter = totalInFilter - remainingInFilter;
+
+      if (!currentQ) {
+        if (totalInFilter === 0) {
+          stage.innerHTML = `
+            <div class="text-center py-10 space-y-3 fade-in">
+              <div class="text-3xl">🔍</div>
+              <h3 class="text-base sm:text-lg font-bold">مفيش أسئلة مطابقة للفلتر الحالي</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">جرّب تشيل علامة «أخطائي فقط» أو تختار «الكل» في المحاور والأنماط.</p>
+            </div>`;
+        } else {
+          stage.innerHTML = `
+            <div class="text-center py-10 space-y-3 fade-in">
+              <div class="text-4xl">🏆</div>
+              <h3 class="text-lg sm:text-xl font-bold">عاش! أتقنت كل الأسئلة في الفلتر ده (${totalInFilter}/${totalInFilter})</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">كل الأسئلة اتجاوبت صح واتشالت من الدورة. تقدر تراجع محور تاني أو تعيد تصفير الفلتر ده لتدريب سريع إضافي.</p>
+              <div class="flex flex-wrap justify-center gap-2 pt-2">
+                <button id="resetFilterBtn" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)]">إعادة أسئلة هذا الفلتر</button>
+                <button id="allTopicsBtn" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)]">الانتقال لكل الأسئلة</button>
+              </div>
+            </div>`;
+          const rf = document.getElementById('resetFilterBtn');
+          if (rf) rf.onclick = () => {
+            getFilteredPool(true).forEach(q => { delete state.mastered[q.id]; });
+            saveState(); updateHeaderStats(); pickNextQuestion();
+          };
+          const at = document.getElementById('allTopicsBtn');
+          if (at) at.onclick = () => {
+            activeTopic = 'all'; activeType = 'all'; wrongOnly = false;
+            document.getElementById('wrongOnlyToggle').checked = false;
+            syncFilterPills(); pickNextQuestion();
+          };
+        }
+        return;
+      }
+
+      const q = currentQ;
+      const pctFilter = totalInFilter ? Math.round((doneInFilter / totalInFilter) * 100) : 0;
+      const isRetry = !!state.wrong[q.id];
+
+      let bodyHtml = '';
+      if (q.type === 'mcq') {
+        const letters = ['أ', 'ب', 'ج', 'د'];
+        bodyHtml = `<div class="space-y-2.5" id="mcqOpts">
+          ${q.opts.map((opt, idx) => `
+            <button data-idx="${idx}" class="opt-btn w-full text-right flex items-start gap-3 p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] transition">
+              <span class="shrink-0 w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-xs font-bold">${letters[idx]}</span>
+              <span class="text-sm font-medium leading-relaxed">${escapeHtml(opt)}</span>
+            </button>
+          `).join('')}
+        </div>`;
+      } else if (q.type === 'tf') {
+        bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="tfOpts">
+          <button data-val="true" class="opt-btn p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-center font-bold text-base transition">✓ صواب (صح)</button>
+          <button data-val="false" class="opt-btn p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-center font-bold text-base transition">✗ خطأ</button>
+        </div>`;
+      } else if (q.type === 'term') {
+        bodyHtml = `<div class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="termInput" type="text" placeholder="اكتب المصطلح العلمي هنا..." class="flex-1 text-sm px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            <button id="checkTermBtn" class="text-sm font-semibold px-5 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">تحقق</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="revealTermBtn" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] transition">إظهار الإجابة مباشرة</button>
+          </div>
+          <div id="termSelfEval" class="hidden flex flex-wrap gap-2"></div>
+        </div>`;
+      } else if (q.type === 'list') {
+        bodyHtml = `<div class="space-y-3">
+          <p class="text-xs text-[var(--muted-foreground)]">حاول تسميع العناصر في ذهنك أو كتابتها سريعًا، ثم اضغط «إظهار الإجابة النموذجية» وقيّم نفسك بصراحة (لو افتكرت معظمها علّمها مُتقَنة علشان تتبدّل، ولو لا أعدها للدورة).</p>
+          <textarea rows="3" placeholder="اكتب النقاط التي تتذكرها هنا (اختياري)..." class="w-full text-sm px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+          <button id="revealListBtn" class="text-sm font-semibold px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">إظهار الإجابة النموذجية (${q.items.length} نقاط)</button>
+          <div id="listAnswerBox" class="hidden space-y-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+            <div class="text-xs font-bold text-[var(--muted-foreground)] mb-1">الإجابة النموذجية:</div>
+            <ul class="space-y-1.5 text-sm">
+              ${q.items.map((it, i) => `<li class="flex items-start gap-2"><span class="font-bold text-[var(--primary)] shrink-0">${i + 1}.</span><span>${escapeHtml(it)}</span></li>`).join('')}
+            </ul>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-[var(--border)]">
+              <button id="selfPassBtn" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl badge-ok hover:opacity-90 transition">✓ تذكرتها — أتقنت السؤال (بدّله)</button>
+              <button id="selfFailBtn" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl badge-err hover:opacity-90 transition">↻ لسه — أعده لي بعد قليل</button>
+            </div>
+          </div>
+        </div>`;
+      } else if (q.type === 'compare') {
+        bodyHtml = `<div class="space-y-3">
+          <p class="text-xs text-[var(--muted-foreground)]">راجع أوجه المقارنة في ذهنك، ثم اضغط إظهار الجدول النموذجي وقيّم إتقانك.</p>
+          <button id="revealCmpBtn" class="text-sm font-semibold px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">إظهار جدول المقارنة النموذجي</button>
+          <div id="cmpAnswerBox" class="hidden space-y-3">
+            <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table class="w-full text-xs sm:text-sm text-right border-collapse">
+                <thead>
+                  <tr class="bg-[var(--background)] border-b border-[var(--border)]">
+                    ${q.headers.map(h => `<th class="p-2.5 font-bold whitespace-nowrap">${escapeHtml(h)}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${q.rows.map(r => `<tr class="border-b border-[var(--border)] last:border-b-0">${r.map((c, idx) => `<td class="p-2.5 align-top ${idx === 0 ? 'font-semibold bg-[var(--background)]' : ''}">${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="selfPassBtn" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl badge-ok hover:opacity-90 transition">✓ أتقنت المقارنة (بدّل السؤال)</button>
+              <button id="selfFailBtn" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl badge-err hover:opacity-90 transition">↻ أعدني لها لاحقًا</button>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      stage.innerHTML = `
+        <div class="space-y-4 fade-in">
+          <!-- Meta row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-info">${TYPE_LABELS[q.type]}</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">${TOPICS[q.topic]}</span>
+              ${q.highYield ? '<span class="text-xs font-semibold px-2 py-0.5 rounded-full badge-warn">🔥 متكرر/عالي الأهمية</span>' : ''}
+              ${isRetry ? '<span class="text-xs font-semibold px-2 py-0.5 rounded-full badge-err">↻ إعادة مراجعة</span>' : ''}
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] font-medium">
+              متبقي في الفلتر: <strong class="text-[var(--foreground)]">${remainingInFilter}</strong> / ${totalInFilter} (${pctFilter}%)
+            </div>
+          </div>
+
+          <div class="w-full h-1.5 rounded-full bg-[var(--background)] overflow-hidden">
+            <div class="h-full bg-[var(--success)] transition-all duration-300" style="width:${pctFilter}%"></div>
+          </div>
+
+          <!-- Question -->
+          <div class="space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">المصدر: ${escapeHtml(q.source)}</div>
+            <h2 class="text-base sm:text-lg font-bold leading-relaxed">${escapeHtml(q.q)}</h2>
+          </div>
+
+          ${bodyHtml}
+
+          <!-- Feedback -->
+          <div id="feedbackBox" class="hidden rounded-xl p-4 space-y-2 border"></div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+            <button id="skipBtn" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] transition">تخطّي مؤقتًا</button>
+            <button id="nextBtn" class="hidden text-sm font-semibold px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">السؤال التالي ←</button>
+          </div>
+        </div>
+      `;
+
+      // Wire events
+      const showFeedback = (ok, msg) => {
+        const fb = document.getElementById('feedbackBox');
+        fb.classList.remove('hidden');
+        fb.className = `rounded-xl p-4 space-y-1.5 border ${ok ? 'badge-ok' : 'badge-err'}`;
+        fb.innerHTML = `
+          <div class="text-sm font-bold">${ok ? '✓ إجابة صحيحة! تم إتقان السؤال وهيتم تبديله بسؤال جديد.' : '✗ إجابة غير صحيحة — هيفضل في الدورة وهيرجعلك تاني حتى تتقنه.'}</div>
+          <div class="text-xs sm:text-sm text-[var(--foreground)]">${escapeHtml(msg || q.exp)}</div>
+        `;
+        const nb = document.getElementById('nextBtn');
+        nb.classList.remove('hidden');
+        document.getElementById('skipBtn').classList.add('hidden');
+        nb.focus();
+      };
+
+      document.getElementById('skipBtn').onclick = () => pickNextQuestion();
+      document.getElementById('nextBtn').onclick = () => pickNextQuestion();
+
+      if (q.type === 'mcq') {
+        const btns = stage.querySelectorAll('#mcqOpts button');
+        btns.forEach(btn => {
+          btn.onclick = () => {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+            const chosen = Number(btn.dataset.idx);
+            const ok = chosen === q.ans;
+            btns.forEach((b, i) => {
+              b.disabled = true;
+              if (i === q.ans) b.classList.add('opt-correct');
+              else if (i === chosen && !ok) b.classList.add('opt-wrong');
+            });
+            recordAnswer(q, ok);
+            showFeedback(ok);
+          };
+        });
+      } else if (q.type === 'tf') {
+        const btns = stage.querySelectorAll('#tfOpts button');
+        btns.forEach(btn => {
+          btn.onclick = () => {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+            const chosen = btn.dataset.val === 'true';
+            const ok = chosen === q.ans;
+            btns.forEach(b => {
+              b.disabled = true;
+              const bv = b.dataset.val === 'true';
+              if (bv === q.ans) b.classList.add('opt-correct');
+              else if (bv === chosen && !ok) b.classList.add('opt-wrong');
+            });
+            recordAnswer(q, ok);
+            showFeedback(ok);
+          };
+        });
+      } else if (q.type === 'term') {
+        const input = document.getElementById('termInput');
+        const checkBtn = document.getElementById('checkTermBtn');
+        const revBtn = document.getElementById('revealTermBtn');
+        const doCheck = () => {
+          if (answeredCurrent) return;
+          const val = input.value.trim();
+          if (!val) { input.focus(); return; }
+          answeredCurrent = true;
+          input.disabled = true; checkBtn.disabled = true; revBtn.disabled = true;
+          const ok = checkTermMatch(val, q.answers);
+          recordAnswer(q, ok);
+          showFeedback(ok, `الإجابة الصحيحة: «${q.answers[0]}» — ${q.exp}`);
+        };
+        checkBtn.onclick = doCheck;
+        input.onkeydown = (e) => { if (e.key === 'Enter') doCheck(); };
+        revBtn.onclick = () => {
+          if (answeredCurrent) return;
+          input.disabled = true; checkBtn.disabled = true; revBtn.disabled = true;
+          const fb = document.getElementById('feedbackBox');
+          fb.classList.remove('hidden');
+          fb.className = 'rounded-xl p-4 space-y-1.5 border bg-[var(--background)] border-[var(--border)]';
+          fb.innerHTML = `<div class="text-sm font-bold">الإجابة: «${escapeHtml(q.answers[0])}»</div><div class="text-xs sm:text-sm text-[var(--muted-foreground)]">${escapeHtml(q.exp)}</div>`;
+          const se = document.getElementById('termSelfEval');
+          se.classList.remove('hidden');
+          se.innerHTML = `
+            <button id="tPass" class="text-xs font-semibold px-4 py-2 rounded-xl badge-ok">✓ كنت عارفها (أتقن وبدّل)</button>
+            <button id="tFail" class="text-xs font-semibold px-4 py-2 rounded-xl badge-err">↻ لسه (أعدني لها)</button>`;
+          document.getElementById('tPass').onclick = () => { answeredCurrent = true; recordAnswer(q, true); pickNextQuestion(); };
+          document.getElementById('tFail').onclick = () => { answeredCurrent = true; recordAnswer(q, false); pickNextQuestion(); };
+        };
+        setTimeout(() => input.focus(), 50);
+      } else if (q.type === 'list') {
+        document.getElementById('revealListBtn').onclick = (e) => {
+          e.target.classList.add('hidden');
+          document.getElementById('listAnswerBox').classList.remove('hidden');
+        };
+        document.getElementById('selfPassBtn').onclick = () => { recordAnswer(q, true); pickNextQuestion(); };
+        document.getElementById('selfFailBtn').onclick = () => { recordAnswer(q, false); pickNextQuestion(); };
+      } else if (q.type === 'compare') {
+        document.getElementById('revealCmpBtn').onclick = (e) => {
+          e.target.classList.add('hidden');
+          document.getElementById('cmpAnswerBox').classList.remove('hidden');
+        };
+        document.getElementById('selfPassBtn').onclick = () => { recordAnswer(q, true); pickNextQuestion(); };
+        document.getElementById('selfFailBtn').onclick = () => { recordAnswer(q, false); pickNextQuestion(); };
+      }
+    }
+
+    function syncFilterPills() {
+      document.querySelectorAll('#topicFilters .pill-btn').forEach(b => b.dataset.active = String(b.dataset.topic === activeTopic));
+      document.querySelectorAll('#typeFilters .pill-btn').forEach(b => b.dataset.active = String(b.dataset.type === activeType));
+    }
+
+    document.querySelectorAll('#topicFilters .pill-btn').forEach(btn => {
+      btn.onclick = () => { activeTopic = btn.dataset.topic; syncFilterPills(); pickNextQuestion(); };
+    });
+    document.querySelectorAll('#typeFilters .pill-btn').forEach(btn => {
+      btn.onclick = () => { activeType = btn.dataset.type; syncFilterPills(); pickNextQuestion(); };
+    });
+    document.getElementById('highYieldToggle').onchange = (e) => { highYieldOnly = e.target.checked; pickNextQuestion(); };
+    document.getElementById('wrongOnlyToggle').onchange = (e) => { wrongOnly = e.target.checked; pickNextQuestion(); };
+
+    // =========================================================================
+    // 4) FULL SIMULATED EXAM (85 Marks)
+    // =========================================================================
+    let mockSet = null;
+    let mockTimerId = null;
+    let mockSeconds = 0;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateMockExam() {
+      const pick = (type, n, prioritizeHigh = true) => {
+        const all = QUESTIONS.filter(q => q.type === type);
+        if (!prioritizeHigh) return shuffle(all).slice(0, n);
+        const hi = shuffle(all.filter(q => q.highYield));
+        const lo = shuffle(all.filter(q => !q.highYield));
+        return [...hi, ...lo].slice(0, n);
+      };
+      mockSet = {
+        mcq: pick('mcq', 10),
+        tf: pick('tf', 10),
+        term: pick('term', 10),
+        list: pick('list', 8),
+        compare: pick('compare', 3),
+        bonus: shuffle(QUESTIONS.filter(q => q.type === 'mcq' && (q.topic === 'samples' || q.topic === 'proposal'))).slice(0, 5)
+      };
+      // Deduplicate bonus from mcq if possible
+      const mcqIds = new Set(mockSet.mcq.map(x => x.id));
+      const extraPool = shuffle(QUESTIONS.filter(q => q.type === 'mcq' && !mcqIds.has(q.id)));
+      mockSet.bonus = extraPool.slice(0, 5);
+      // Wait if extraPool < 5 fallback
+      while (mockSet.bonus.length < 5) {
+        const allTf = shuffle(QUESTIONS.filter(q => q.type === 'tf' && !mockSet.tf.some(t => t.id === q.id)));
+        if (!allTf.length) break;
+        mockSet.bonus.push(allTf[0]);
+      }
+
+      mockSeconds = 0;
+      document.getElementById('mockTimer').textContent = '00:00';
+      document.getElementById('mockResultBox').textContent = 'أجب على الأسئلة ثم اضغط تصحيح الامتحان.';
+      renderMockExam();
+    }
+
+    function renderMockExam() {
+      const c = document.getElementById('mockExamContainer');
+      const letters = ['أ', 'ب', 'ج', 'د'];
+      c.innerHTML = `
+        <!-- S1 MCQ -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h3 class="font-bold text-sm sm:text-base">السؤال الأول: اختر الإجابة الصحيحة مما يلي</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-info">10 درجات</span>
+          </div>
+          ${mockSet.mcq.map((q, i) => `
+            <div class="space-y-2 pb-3 border-b border-[var(--border)] last:border-b-0 mock-item" data-mid="mcq-${i}">
+              <div class="text-sm font-semibold">${i + 1}. ${escapeHtml(q.q)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                ${q.opts.map((o, oi) => `
+                  <label class="flex items-center gap-2 text-xs sm:text-sm p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+                    <input type="radio" name="mcq-${i}" value="${oi}" class="accent-[var(--primary)]" />
+                    <span><strong>${letters[oi]})</strong> ${escapeHtml(o)}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <div class="mock-fb hidden text-xs p-2 rounded-lg"></div>
+            </div>`).join('')}
+        </div>
+
+        <!-- S2 TF -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h3 class="font-bold text-sm sm:text-base">السؤال الثاني: ضع علامة صح (✓) أو خطأ (✗)</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-info">10 درجات</span>
+          </div>
+          ${mockSet.tf.map((q, i) => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)] last:border-b-0 mock-item" data-mid="tf-${i}">
+              <div class="text-sm">${i + 1}. ${escapeHtml(q.q)}</div>
+              <div class="flex gap-2 shrink-0">
+                <label class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer"><input type="radio" name="tf-${i}" value="true" class="accent-[var(--primary)] ml-1" />صح</label>
+                <label class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer"><input type="radio" name="tf-${i}" value="false" class="accent-[var(--primary)] ml-1" />خطأ</label>
+              </div>
+              <div class="mock-fb hidden text-xs p-2 rounded-lg w-full"></div>
+            </div>`).join('')}
+        </div>
+
+        <!-- S3 Term -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h3 class="font-bold text-sm sm:text-base">السؤال الثالث: اكتب المصطلح العلمي</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-info">10 درجات</span>
+          </div>
+          ${mockSet.term.map((q, i) => `
+            <div class="space-y-1.5 pb-2.5 border-b border-[var(--border)] last:border-b-0 mock-item" data-mid="term-${i}">
+              <div class="text-sm">${i + 1}. ${escapeHtml(q.q)}</div>
+              <input type="text" data-term-i="${i}" placeholder="المصطلح العلمي..." class="w-full sm:w-80 text-xs sm:text-sm px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+              <div class="mock-fb hidden text-xs p-2 rounded-lg"></div>
+            </div>`).join('')}
+        </div>
+
+        <!-- S4 List -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h3 class="font-bold text-sm sm:text-base">السؤال الرابع: أكمل الجمل التالية (تعداد عناصر — الأعلى وزنًا!)</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-warn">25 درجة (تقييم ذاتي)</span>
+          </div>
+          ${mockSet.list.map((q, i) => `
+            <div class="space-y-1.5 pb-3 border-b border-[var(--border)] last:border-b-0 mock-item" data-mid="list-${i}">
+              <div class="text-sm font-semibold">${i + 1}. ${escapeHtml(q.q)}</div>
+              <textarea rows="2" placeholder="اكتب النقاط المطلوبة..." class="w-full text-xs sm:text-sm px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"></textarea>
+              <div class="mock-fb hidden text-xs p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]"></div>
+            </div>`).join('')}
+        </div>
+
+        <!-- S5 Compare -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h3 class="font-bold text-sm sm:text-base">السؤال الخامس: ما الفرق بين كل مما يلي؟</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-warn">20 درجة (تقييم ذاتي)</span>
+          </div>
+          ${mockSet.compare.map((q, i) => `
+            <div class="space-y-1.5 pb-3 border-b border-[var(--border)] last:border-b-0 mock-item" data-mid="cmp-${i}">
+              <div class="text-sm font-semibold">${i + 1}. ${escapeHtml(q.q)}</div>
+              <textarea rows="2" placeholder="اكتب أهم الفروقات..." class="w-full text-xs sm:text-sm px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"></textarea>
+              <div class="mock-fb hidden text-xs p-2 rounded-lg overflow-x-auto bg-[var(--background)] border border-[var(--border)]"></div>
+            </div>`).join('')}
+        </div>
+
+        <!-- S6 Bonus -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h3 class="font-bold text-sm sm:text-base">السؤال السادس: أسئلة إضافية سريعة (تطبيقات وأرقام)</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-info">10 درجات (2 لكل نقطة)</span>
+          </div>
+          ${mockSet.bonus.map((q, i) => `
+            <div class="space-y-2 pb-2.5 border-b border-[var(--border)] last:border-b-0 mock-item" data-mid="bonus-${i}">
+              <div class="text-sm">${i + 1}. ${escapeHtml(q.q)}</div>
+              ${q.type === 'mcq'
+                ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${q.opts.map((o, oi) => `<label class="flex items-center gap-2 text-xs p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer"><input type="radio" name="bonus-${i}" value="${oi}" class="accent-[var(--primary)]" /><span>${escapeHtml(o)}</span></label>`).join('')}</div>`
+                : `<div class="flex gap-2"><label class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer"><input type="radio" name="bonus-${i}" value="true" class="accent-[var(--primary)] ml-1" />صح</label><label class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer"><input type="radio" name="bonus-${i}" value="false" class="accent-[var(--primary)] ml-1" />خطأ</label></div>`
+              }
+              <div class="mock-fb hidden text-xs p-2 rounded-lg"></div>
+            </div>`).join('')}
+        </div>
+      `;
+    }
+
+    document.getElementById('gradeMockBtn').onclick = () => {
+      let autoScore = 0;
+      const autoMax = 40; // 10 mcq + 10 tf + 10 term + 10 bonus
+
+      mockSet.mcq.forEach((q, i) => {
+        const checked = document.querySelector(`input[name="mcq-${i}"]:checked`);
+        const fb = document.querySelector(`[data-mid="mcq-${i}"] .mock-fb`);
+        fb.classList.remove('hidden');
+        const ok = checked && Number(checked.value) === q.ans;
+        if (ok) autoScore += 1;
+        recordAnswer(q, !!ok);
+        fb.className = `mock-fb text-xs p-2 rounded-lg ${ok ? 'badge-ok' : 'badge-err'}`;
+        fb.textContent = ok ? `✓ صح — ${q.exp}` : `✗ الصح هو: (${q.opts[q.ans]}) — ${q.exp}`;
+      });
+
+      mockSet.tf.forEach((q, i) => {
+        const checked = document.querySelector(`input[name="tf-${i}"]:checked`);
+        const fb = document.querySelector(`[data-mid="tf-${i}"] .mock-fb`);
+        fb.classList.remove('hidden');
+        const ok = checked && (checked.value === 'true') === q.ans;
+        if (ok) autoScore += 1;
+        recordAnswer(q, !!ok);
+        fb.className = `mock-fb text-xs p-2 rounded-lg w-full ${ok ? 'badge-ok' : 'badge-err'}`;
+        fb.textContent = ok ? `✓ صح — ${q.exp}` : `✗ الصح هو: (${q.ans ? 'صواب' : 'خطأ'}) — ${q.exp}`;
+      });
+
+      mockSet.term.forEach((q, i) => {
+        const inp = document.querySelector(`input[data-term-i="${i}"]`);
+        const fb = document.querySelector(`[data-mid="term-${i}"] .mock-fb`);
+        fb.classList.remove('hidden');
+        const ok = checkTermMatch(inp.value, q.answers);
+        if (ok) autoScore += 1;
+        recordAnswer(q, !!ok);
+        fb.className = `mock-fb text-xs p-2 rounded-lg ${ok ? 'badge-ok' : 'badge-err'}`;
+        fb.textContent = ok ? `✓ صح — ${q.answers[0]}` : `✗ الإجابة الصحيحة: «${q.answers[0]}» — ${q.exp}`;
+      });
+
+      mockSet.bonus.forEach((q, i) => {
+        const checked = document.querySelector(`input[name="bonus-${i}"]:checked`);
+        const fb = document.querySelector(`[data-mid="bonus-${i}"] .mock-fb`);
+        fb.classList.remove('hidden');
+        const ok = q.type === 'mcq'
+          ? checked && Number(checked.value) === q.ans
+          : checked && (checked.value === 'true') === q.ans;
+        if (ok) autoScore += 2;
+        recordAnswer(q, !!ok);
+        fb.className = `mock-fb text-xs p-2 rounded-lg ${ok ? 'badge-ok' : 'badge-err'}`;
+        const ansTxt = q.type === 'mcq' ? q.opts[q.ans] : (q.ans ? 'صواب' : 'خطأ');
+        fb.textContent = ok ? `✓ صح (+2) — ${q.exp}` : `✗ الصح: (${ansTxt}) — ${q.exp}`;
+      });
+
+      mockSet.list.forEach((q, i) => {
+        const fb = document.querySelector(`[data-mid="list-${i}"] .mock-fb`);
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<strong>الإجابة النموذجية:</strong><br/>` + q.items.map((x, idx) => `${idx + 1}. ${escapeHtml(x)}`).join('<br/>');
+      });
+
+      mockSet.compare.forEach((q, i) => {
+        const fb = document.querySelector(`[data-mid="cmp-${i}"] .mock-fb`);
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<table class="w-full text-xs text-right border-collapse"><thead><tr class="border-b border-[var(--border)]">${q.headers.map(h => `<th class="p-1.5 font-bold">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map(r => `<tr class="border-b border-[var(--border)] last:border-b-0">${r.map(c => `<td class="p-1.5 align-top">${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      });
+
+      const pct = Math.round((autoScore / autoMax) * 100);
+      document.getElementById('mockResultBox').innerHTML = `نتيجتك في الأسئلة المصححة آليًا: <span class="text-[var(--primary)] font-bold">${autoScore} / ${autoMax} (${pct}%)</span> — راجع الإجابات النموذجية لأسئلة التعداد والمقارنات (45 درجة) أعلى!`;
+      if (mockTimerId) { clearInterval(mockTimerId); mockTimerId = null; document.getElementById('toggleTimerBtn').textContent = 'تشغيل المؤقت'; }
+    };
+
+    document.getElementById('newMockBtn').onclick = generateMockExam;
+    document.getElementById('toggleTimerBtn').onclick = (e) => {
+      if (mockTimerId) {
+        clearInterval(mockTimerId); mockTimerId = null;
+        e.target.textContent = 'تشغيل المؤقت';
+      } else {
+        e.target.textContent = 'إيقاف المؤقت';
+        mockTimerId = setInterval(() => {
+          mockSeconds += 1;
+          const m = String(Math.floor(mockSeconds / 60)).padStart(2, '0');
+          const s = String(mockSeconds % 60).padStart(2, '0');
+          document.getElementById('mockTimer').textContent = `${m}:${s}`;
+        }, 1000);
+      }
+    };
+
+    // =========================================================================
+    // 5) BROWSE QUESTION BANK TAB
+    // =========================================================================
+    function renderBankList() {
+      const term = normalizeAr(document.getElementById('bankSearch').value);
+      const status = document.getElementById('bankStatusFilter').value;
+      const topic = document.getElementById('bankTopicFilter').value;
+
+      const filtered = QUESTIONS.filter(q => {
+        if (topic !== 'all' && q.topic !== topic) return false;
+        if (status === 'mastered' && !state.mastered[q.id]) return false;
+        if (status === 'unmastered' && state.mastered[q.id]) return false;
+        if (status === 'wrong' && !state.wrong[q.id]) return false;
+        if (status === 'high' && !q.highYield) return false;
+        if (term) {
+          const hay = normalizeAr([q.q, q.exp, q.source, (q.items || []).join(' '), (q.answers || []).join(' '), (q.opts || []).join(' ')].join(' '));
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('bankCountInfo').textContent = `عرض ${filtered.length} من أصل ${QUESTIONS.length} سؤال`;
+      const container = document.getElementById('bankListContainer');
+      container.innerHTML = filtered.map(q => {
+        const isM = !!state.mastered[q.id];
+        const isW = !!state.wrong[q.id];
+        const statusBadge = isM ? '<span class="text-xs px-2 py-0.5 rounded-full badge-ok">✓ مُتقَن</span>'
+          : (isW ? '<span class="text-xs px-2 py-0.5 rounded-full badge-err">↻ أخطأت فيه</span>'
+            : '<span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">جديد</span>');
+        let ansSummary = '';
+        if (q.type === 'mcq') ansSummary = `<strong>الإجابة:</strong> ${escapeHtml(q.opts[q.ans])}`;
+        else if (q.type === 'tf') ansSummary = `<strong>الإجابة:</strong> ${q.ans ? 'صواب ✓' : 'خطأ ✗'}`;
+        else if (q.type === 'term') ansSummary = `<strong>المصطلح:</strong> ${escapeHtml(q.answers[0])}`;
+        else if (q.type === 'list') ansSummary = `<strong>النقاط:</strong> ` + q.items.map(x => escapeHtml(x)).join(' • ');
+        else if (q.type === 'compare') ansSummary = `<strong>مقارنة:</strong> ${q.rows.length} أوجه مقارنة (افتح التدريب لرؤية الجدول كاملًا)`;
+
+        return `
+          <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+            <summary class="flex items-start justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${statusBadge}
+                  <span class="text-xs px-2 py-0.5 rounded-full badge-info">${TYPE_LABELS[q.type]}</span>
+                  ${q.highYield ? '<span class="text-xs px-2 py-0.5 rounded-full badge-warn">🔥</span>' : ''}
+                  <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(q.source)}</span>
+                </div>
+                <div class="text-sm font-semibold">${escapeHtml(q.q)}</div>
+              </div>
+              <span class="chev text-xs text-[var(--muted-foreground)] shrink-0 transition-transform mt-1">▼</span>
+            </summary>
+            <div class="mt-3 pt-2.5 border-t border-[var(--border)] text-xs sm:text-sm space-y-1.5">
+              <div>${ansSummary}</div>
+              <div class="text-[var(--muted-foreground)]">${escapeHtml(q.exp)}</div>
+              <div class="pt-1 flex gap-2">
+                <button onclick="window._jumpToQ('${q.id}')" class="text-xs px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">تدرّب على السؤال ده</button>
+              </div>
+            </div>
+          </details>`;
+      }).join('');
+    }
+    window._jumpToQ = (id) => {
+      const target = QUESTIONS.find(x => x.id === id);
+      if (!target) return;
+      activeTopic = 'all'; activeType = 'all'; highYieldOnly = false; wrongOnly = false;
+      document.getElementById('highYieldToggle').checked = false;
+      document.getElementById('wrongOnlyToggle').checked = false;
+      syncFilterPills();
+      currentQ = target; lastQId = target.id; answeredCurrent = false;
+      switchTab('practice');
+      renderPractice();
+    };
+    document.getElementById('bankSearch').oninput = renderBankList;
+    document.getElementById('bankStatusFilter').onchange = renderBankList;
+    document.getElementById('bankTopicFilter').onchange = renderBankList;
+
+    // =========================================================================
+    // 6) COMPREHENSIVE STUDY GUIDE (ALL FILES IN ONE PLACE)
+    // =========================================================================
+    function renderGuide() {
+      const g = document.getElementById('tab-guide');
+      const section = (title, tag, html, open = false) => `
+        <details ${open ? 'open' : ''} class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5">
+          <summary class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-info">${tag}</span>
+              <h2 class="text-sm sm:text-base font-bold">${title}</h2>
+            </div>
+            <span class="chev text-xs text-[var(--muted-foreground)] transition-transform">▼</span>
+          </summary>
+          <div class="mt-4 pt-3 border-t border-[var(--border)] text-xs sm:text-sm space-y-3 leading-relaxed">${html}</div>
+        </details>`;
+
+      g.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+          <h2 class="text-base sm:text-lg font-bold">الملخص الشامل الكامل للمادة — يغنيك عن فتح أي ملف آخر</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">كل تعريف، جدول مقارنة، قانون، عدد نقاط، ونظريات المنهج مجمعة ومرتبة بنفس صياغة المحاضرات.</p>
+        </div>
+
+        ${section('دليل الأرقام والقوانين والحيل الذهبية للامتحان', 'مراجعة ليلة الامتحان', `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>طول فترة الاختيار (المنتظمة)</strong><br/>حجم المجتمع ÷ حجم العينة (مثال: 60 ÷ 12 = 5)</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>حجم العينة العام</strong><br/>30 إلى 500 مفردة ملائمة لمعظم الأبحاث</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>العينة الطبقية</strong><br/>لا يقل حجم كل فئة/طبقة عن 30 مفردة</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>الانحدار المتعدد</strong><br/>10 أضعاف عدد المتغيرات (6 متغيرات ← ≥ 60)</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>معادلة كوكران / Krejcie & Morgan</strong><br/>384 مفردة (ثقة 95%، خطأ 5%، مجتمع مليون)</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>SEM والتحليل العاملي</strong><br/>≥ 200 مفردة أو 5–10 لكل عبارة بالمقياس</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>التشبع النظري (نوعي)</strong><br/>12 إلى 30 مقابلة (حتى لا تظهر معلومات جديدة)</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>الصدق والثبات</strong><br/>صدق البناء AVE ≥ 0.50 | ألفا كرونباخ ≥ 0.70</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>خطة البحث والعنوان والملخص</strong><br/>خطة: 10–20 صفحة | عنوان: 12–20 كلمة | ملخص: 150–250 كلمة و4–6 كلمات مفتاحية</div>
+          </div>
+          <div class="p-3 rounded-xl badge-warn text-xs sm:text-sm">
+            <strong>أشهر 3 حيل للدكتورة في «صح وخطأ»:</strong> (1) تبديل المتقابلات (الماضية↔الحالية، سلبي↔إيجابي، كمي↔نوعي، عكسية↔طردية) &bull; (2) نفي مباشر («غير»، «لا يحتاج»، «لا يوجد») &bull; (3) عكس الصفة/الأداة («عامة وواسعة» بدل محددة، «التجارب» مع المسح/الوصفي).
+          </div>
+        `, true)}
+
+        ${section('1) المحاضرة الأولى: أساسيات البحث العلمي والمناهج', 'شيت المحاضرة 1', `
+          <ul class="space-y-1.5 list-disc pr-5">
+            <li><strong>تعريف البحث العلمي:</strong> وسيلة الاستعلام والاستقصاء المنظم والدقيق، للانتقال من المجهول إلى المعلوم لاكتشاف علاقات جديدة.</li>
+            <li><strong>تعريف المنهج العلمي:</strong> أسلوب للتفكير والتنفيذ يعتمده الباحث لإنجاز بحثه وتنظيم أفكاره وتحليلها للوصول لحقائق حول الظاهرة.</li>
+            <li><strong>الهدف الأساسي:</strong> اكتساب المعرفة (الاستنتاجات) بناءً على الأدلة المجموعة بشكل منهجي.</li>
+            <li><strong>خصائص البحث العلمي (7):</strong> الموضوعية، الصدق، الأمانة العلمية، الدقة، المنطقية، التنظيم، التعميم.</li>
+            <li><strong>دور الموضوعية:</strong> ضمان حيادية ودقة العملية البحثية وتجنب التحيزات الشخصية والتأثيرات الذاتية ← نتائج موثوقة وقابلة للتعميم ومصداقية أعلى.</li>
+            <li><strong>أهمية التعميم:</strong> تطبيق نتائج الدراسة على مجموعات أكبر من المجتمع الأصلي وضمان فائدة أوسع وتطوير النظريات.</li>
+            <li><strong>الاستدلال الاستقرائي:</strong> يبني النظريات العامة بناءً على البيانات والملاحظات الخاصة.</li>
+            <li><strong>المنهج السببي المقارن:</strong> يقارن المتغيرات المختلفة لتحديد العلاقات السببية بينها.</li>
+            <li><strong>منهج المسح وأدواته (4):</strong> الاستبيانات (إجابات مكتوبة)، المقابلات (بيانات مباشرة)، الملاحظات (بيئة طبيعية)، السجلات والوثائق (معلومات مسبقة).</li>
+            <li><strong>المخاطر الرئيسية (7):</strong> عدم الحصول على جميع الحقائق (أدلة ناقصة)، إهمال الدقة في الملاحظة وتجاهل عوامل مؤثرة، غياب الموضوعية، التقيد بنماذج تفكير جامدة، تجاهل الأدلة المضادة، عدم الدقة في تحديد السبب والنتيجة، التسرع في إعلان النتائج دون أدلة كافية.</li>
+          </ul>
+          <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+            <table class="w-full text-xs text-right border-collapse">
+              <thead><tr class="bg-[var(--background)] border-b border-[var(--border)]"><th class="p-2">وجه المقارنة</th><th class="p-2">الوصفي</th><th class="p-2">التاريخي</th><th class="p-2">التجريبي</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-[var(--border)]"><td class="p-2 font-semibold">الهدف</td><td class="p-2">وصف حاضر الحوادث لفهمها وتوجيه مستقبلها</td><td class="p-2">تحديد صحة أو صلاحية الحوادث الماضية</td><td class="p-2">ضبط عوامل الحوادث لتحديد آثارها</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="p-2 font-semibold">الطبيعة</td><td class="p-2">تحليلية ميدانية/مكتبية دون تدخل أو ضبط</td><td class="p-2">تحليلية نافذة دون تدخل أو ضبط إطلاقًا</td><td class="p-2">تحليلية مقننة مع تحكم الباحث بالمتغيرات (دور إيجابي)</td></tr>
+                <tr><td class="p-2 font-semibold">التركيز</td><td class="p-2">الواقع كما هو لفهمه والتعامل معه</td><td class="p-2">الماضي كما هو مع نقده</td><td class="p-2">الواقع للتنبؤ والتحكم وإيجاد جديد</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `)}
+
+        ${section('2) المجتمع والعينات — 3.pptx (كامل 30 شريحة)', 'ملف 3.pptx', `
+          <ul class="space-y-1.5 list-disc pr-5">
+            <li><strong>مجتمع الدراسة:</strong> كامل الأفراد أو الأحداث أو المشاهدات موضوع البحث أو الدراسة.</li>
+            <li><strong>العينة:</strong> مجموعة جزئية من مجتمع الدراسة يتم اختيارها بطريقة معينة.</li>
+            <li><strong>أسلوب الحصر الشامل (التعداد):</strong> تجميع بيانات عن جميع مفردات المجتمع الأصلي (التعداد السكاني والصناعي).</li>
+            <li><strong>أسباب اللجوء للعينات (5):</strong> التكلفة والجهد وطول الوقت &bull; التجانس التام &bull; تلف العناصر عند الفحص &bull; عدم إمكانية حصر المجتمع &bull; حساسية التجربة.</li>
+            <li><strong>شجرة تصنيف المجتمع (شريحة 9):</strong>
+              <ul class="list-circle pr-5 mt-1 space-y-1">
+                <li><strong>معروف (عشوائية/احتمالية):</strong> متجانس (<strong>بسيطة</strong> بالقرعة أو جداول الأرقام العشوائية، <strong>منتظمة</strong>) | غير متجانس (<strong>طبقية عشوائية</strong>، <strong>عنقودية</strong>).</li>
+                <li><strong>غير معروف (غير عشوائية/غير احتمالية — لا تعطي نفس الفرصة):</strong> <strong>القصدية/الغرضية</strong> (وفق الكفاءة والغرض) &bull; <strong>الحصصية</strong> (طبقات لكن بالصدفة والقصد) &bull; <strong>الصدفة/العرضية</strong> (تمثل نفسها فقط، سريعة).</li>
+              </ul>
+            </li>
+            <li><strong>خطوات العينة الطبقية (4):</strong> تقسيم المجتمع لفئات متجانسة ← تحديد العينة الكلية ← تحديد نسبة كل طبقة لإجمالي المجتمع ← تحديد عدد أفراد كل طبقة.</li>
+            <li><strong>العوامل المؤثرة في حجم العينة (3):</strong> درجة الدقة والثقة المرجوة &bull; مدى تجانس مجتمع الدراسة &bull; حجم مجتمع الدراسة (طردية).</li>
+            <li><strong>جدول حجم العينة المختصر (Krejcie & Morgan — شريحة 30):</strong> 10←10 | 30←28 | 70←59 | 110←86 | 170←118 | 210←136 | 250←152 | 360←186 | 420←201 | 550←226 | 650←242 | 900←269 | 1100←285 | 2000←322 | 6000←361 | 15000←375 | 75000←382 | 1,000,000←384.</li>
+            <li><strong>ملاحظة المثال (2) شريحة 17–18:</strong> النص يقول عينة 1000 والجدول محسوب على 100 (10 + 40 + 50)؛ اعتمد على النسب (10% عليا، 40% وسطى، 50% دنيا) واضرب في حجم العينة المطلوب.</li>
+          </ul>
+        `)}
+
+        ${section('3) الدراسة الكمية والكيفية والأخطاء الشائعة — 4.pptx', 'ملف 4.pptx', `
+          <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+            <table class="w-full text-xs text-right border-collapse">
+              <thead><tr class="bg-[var(--background)] border-b border-[var(--border)]"><th class="p-2">#</th><th class="p-2">البحث النوعي (الكيفي)</th><th class="p-2">البحث الكمي</th></tr></thead>
+              <tbody>
+                <tr class="border-b border-[var(--border)]"><td class="p-1.5">1</td><td class="p-1.5">استكشاف وفهم أسباب غير محددة مسبقًا</td><td class="p-1.5">قياس وتنبؤ وتحديد علاقات محددة مسبقًا</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="p-1.5">2</td><td class="p-1.5">مقابلات طويلة مفتوحة، ملاحظة، وثائق تصنيفية</td><td class="p-1.5">استبانات، مقابلات قصيرة محددة، وثائق رقمية</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="p-1.5">3</td><td class="p-1.5">تختلف الأسئلة والإجابات طولًا ونوعًا</td><td class="p-1.5">عادة محددة طولًا ونوعًا</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="p-1.5">4</td><td class="p-1.5">عينة صغيرة وغير عشوائية</td><td class="p-1.5">عينة كبيرة وعشوائية</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="p-1.5">5</td><td class="p-1.5">لا تخضع لاختبارات إحصائية</td><td class="p-1.5">تخضع لاختبارات إحصائية دقيقة</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="p-1.5">6</td><td class="p-1.5">تخضع لرأي الباحث (Subjective)</td><td class="p-1.5">معادلات إحصائية نهائية (Objective)</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="p-1.5">7</td><td class="p-1.5">دقتها تعتمد على مهارة الباحث</td><td class="p-1.5">دقتها تعتمد على معرفة استخدام آلة القياس</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="p-1.5">8</td><td class="p-1.5">أطول في التحليل، أقل في إعداد المقترح</td><td class="p-1.5">أطول في إعداد المقترح، أقل في التحليل</td></tr>
+                <tr class="border-b border-[var(--border)]"><td class="p-1.5">9</td><td class="p-1.5">يُعبَّر عنه بالنص</td><td class="p-1.5">يُعبَّر عنه بالأرقام</td></tr>
+                <tr><td class="p-1.5">10</td><td class="p-1.5">إجمالًا وقت طويل</td><td class="p-1.5">إجمالًا وقت قصير</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>أخطاء تخطيط البحث (6)</strong><br/>قبول المشكلة للوهلة الأولى &bull; مشكلة غامضة/واسعة &bull; أسئلة فضفاضة &bull; فرضيات غامضة/غير قابلة للقياس &bull; إغفال عامل هام كالأدبيات &bull; التساهل في خطة محكمة.</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>أخطاء الدراسات السابقة (4)</strong><br/>سرعة المراجعة وتجاوز معلومات &bull; عدم التوسع والاكتفاء بالملخصات/الثانوية &bull; التركيز على النتائج دون الطرق والمقاييس &bull; خطأ الأسماء والسنوات (أخلاقيات البحث).</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>أخطاء منهجية البحث (7)</strong><br/>تهاون في منهجية متكاملة &bull; تهاون في اختبار العينات &bull; مساعدون غير مؤهلين بلا إشراف &bull; أساليب سهلة أقل من المطلوب &bull; العربة قبل الحصان &bull; عينات غير كافية &bull; أدوات ومقاييس غير ملائمة.</div>
+          </div>
+        `)}
+
+        ${section('4) كتابة خطة البحث (المحاور الـ 16 كاملة) + خارطة الطريق', 'DOCX + Infographic', `
+          <ul class="space-y-1.5 list-disc pr-5">
+            <li><strong>وظائف خطة البحث (4):</strong> إقرارية، تخطيطية، تقويمية، تواصلية (10–20 صفحة، ليست بحثًا مصغرًا، وتُكتب بصيغة المستقبل/المضارع بأسلوب غير شخصي).</li>
+            <li><strong>عناصر الخطة (15):</strong> العنوان، المقدمة، المشكلة، الأهداف، الأسئلة، الأهمية، الفروض والنموذج، المفاهيم والتعريفات الإجرائية، الإطار النظري والدراسات السابقة والفجوة، المنهجية، الحدود، الأخلاقيات، الهيكل، الجدول الزمني، المراجع والملاحق.</li>
+            <li><strong>معايير تقييم الفكرة (FINER):</strong> Feasible (قابلة للتنفيذ)، Interesting (جديرة بالاهتمام)، Novel (جديدة)، Ethical (أخلاقية)، Relevant (ذات صلة).</li>
+            <li><strong>شروط العنوان الجيد (9):</strong> الدقة والتحديد، الشمول، الاختصار (12–20 كلمة)، الوضوح اللغوي، الحيادية، الاتساق، قابلية القياس، الحداثة والأصالة، التضمين المكاني والمجتمعي.</li>
+            <li><strong>قمع المقدمة (6):</strong> أهمية القطاع ← تقديم المتغيرات ← الأدبيات إجمالًا ← سياق الدراسة ← التمهيد للمشكلة ← الانتقال.</li>
+            <li><strong>أركان المشكلة (4):</strong> المؤشرات الواقعية، الفجوة المعرفية، الدراسة الاستطلاعية، التساؤل المحوري.</li>
+            <li><strong>الأهداف:</strong> تبدأ بفعل سلوكي قابل للقياس (وصف/تحديد/قياس/تحليل/اختبار أثر/مقارنة/تقييم). تجنّب: معرفة/اطلاع/إلمام/إثبات/القضاء على/إثبات تفوق.</li>
+            <li><strong>أنواع الأسئلة (5):</strong> وصفية، علاقة/ارتباط، سببية/تأثير، مقارنة، استكشافية.</li>
+            <li><strong>مستويات الأهمية (3):</strong> علمية (نظرية)، تطبيقية (مهنية)، مجتمعية/اقتصادية.</li>
+            <li><strong>الفروض:</strong> صفري H0 (ينفي)، بديل H1 (يثبت)، اتجاهي/موجه (يحدد الاتجاه)، غير اتجاهي (لا يحدد)، فروق ديموغرافية.</li>
+            <li><strong>التعريف النظري vs الإجرائي:</strong> النظري (من الأدبيات وموثق، بالإطار النظري) | الإجرائي (كيف سيُقاس بالمقياس والأبعاد، بالخطة والمنهجية).</li>
+            <li><strong>أشهر النظريات (6):</strong> السلوك المخطط Ajzen 1991 &bull; عدم تطابق التوقعات Oliver 1980 &bull; قبول التقنية Davis 1989 &bull; SOR &bull; الدفع والجذب Push-Pull &bull; التبادل الاجتماعي.</li>
+            <li><strong>الدراسات السابقة:</strong> عرضها (زمنية، موضوعية، منهجية) &bull; التعليق النقدي (اتفاق، اختلاف، استفادة).</li>
+            <li><strong>أنواع الفجوات (7):</strong> نظرية/معرفية، سياقية/جغرافية، متغيرات، منهجية، تجريبية (متضاربة)، مجتمع/عينة، زمنية. وصياغتها: «ما فعلوه — ما أغفلوه — ما سأفعله».</li>
+            <li><strong>المنهجية:</strong> الفلسفات (كمي=وضعية، نوعي=تفسيرية، مختلط=براغماتية) &bull; التصاميم (استكشافية، وصفية، سببية، مقطعية، طولية) &bull; أدوات الجمع (استبانة، مقابلة شبه منظمة، ملاحظة، تحليل محتوى، بيانات ثانوية) &bull; الترجمة العكسية &bull; مصفوفة الاتساق (سؤال/هدف/فرض/أداة/تحليل).</li>
+            <li><strong>الاعتبارات الأخلاقية (7):</strong> الموافقة المستنيرة، الطوعية، السرية وإخفاء الهوية، عدم الإضرار، حفظ البيانات، الأمانة العلمية، الموافقات الرسمية.</li>
+            <li><strong>حدود الدراسة (4):</strong> موضوعية، بشرية، مكانية، زمنية.</li>
+            <li><strong>هيكل الدراسة (5 فصول):</strong> 1 الإطار العام &bull; 2 الإطار النظري والدراسات السابقة &bull; 3 المنهجية &bull; 4 التحليل والنتائج &bull; 5 الخلاصة والتوصيات.</li>
+            <li><strong>خارطة الطريق:</strong> المرحلة 1 (تضييق ← عنوان ومتغيرات ← أسئلة وفروض) | المرحلة 2 (بناء الأداة: المتغير ← الأبعاد ← المؤشرات ← العبارات، وتوافق المنهج والتحليل).</li>
+          </ul>
+        `)}
+
+        ${section('5) الجداول المرجعية الكاملة (لضمان آخر 10% في الامتحان)', 'جداول كاملة', `
+          <div class="space-y-4">
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm mb-1.5">أ) جدول أفعال صياغة الأهداف (المناسبة vs المتجنَّبة)</h3>
+              <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+                <table class="w-full text-xs text-right border-collapse">
+                  <thead><tr class="bg-[var(--background)] border-b border-[var(--border)]"><th class="p-2">نوع الهدف</th><th class="p-2">أفعال مناسبة</th><th class="p-2">أفعال تُتجنّب</th></tr></thead>
+                  <tbody>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">وصفي</td><td class="p-1.5">وصف، تحديد، رصد، قياس مستوى، التعرف على</td><td class="p-1.5">معرفة، الاطلاع، الإلمام</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">تحليلي/ارتباطي</td><td class="p-1.5">تحليل، فحص، دراسة العلاقة، تفسير</td><td class="p-1.5">الإثبات (يُستخدم الاختبار)</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">سببي</td><td class="p-1.5">اختبار أثر، تحديد تأثير، التحقق من</td><td class="p-1.5">القضاء على، حل نهائيًا</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">مقارن</td><td class="p-1.5">مقارنة، تحديد الفروق</td><td class="p-1.5">إثبات تفوق</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">تقييمي/نوعي</td><td class="p-1.5">تقييم، استكشاف، فهم، استقصاء تصورات</td><td class="p-1.5">الحكم المطلق</td></tr>
+                    <tr><td class="p-1.5 font-semibold">تطبيقي</td><td class="p-1.5">اقتراح نموذج، تقديم توصيات، تصميم إطار</td><td class="p-1.5">فرض حلول جاهزة</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm mb-1.5">ب) جدول النظريات الستة وروادها</h3>
+              <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+                <table class="w-full text-xs text-right border-collapse">
+                  <thead><tr class="bg-[var(--background)] border-b border-[var(--border)]"><th class="p-2">النظرية</th><th class="p-2">فكرتها</th><th class="p-2">تطبيق سياحي</th></tr></thead>
+                  <tbody>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">السلوك المخطط (Ajzen, 1991)</td><td class="p-1.5">السلوك يتحدد بالنية (الاتجاه، المعايير الذاتية، التحكم المدرك)</td><td class="p-1.5">نية زيارة مقصد / سياحة بيئية</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">عدم تطابق التوقعات (Oliver, 1980)</td><td class="p-1.5">الرضا ناتج مقارنة الأداء المدرك بالتوقعات المسبقة</td><td class="p-1.5">رضا النزلاء والسائحين</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">قبول التقنية (Davis, 1989)</td><td class="p-1.5">قبول التقنية يتحدد بسهولة الاستخدام والمنفعة المدركة</td><td class="p-1.5">تطبيقات الحجز والذكاء الاصطناعي</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">المثير والكائن والاستجابة (SOR)</td><td class="p-1.5">مثيرات البيئة ← حالة داخلية ← استجابة سلوكية</td><td class="p-1.5">أثر المحتوى الرقمي على نية الحجز</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5 font-semibold">الدفع والجذب (Push-Pull)</td><td class="p-1.5">دوافع داخلية (دفع) + عوامل جاذبة بالمقصد (جذب)</td><td class="p-1.5">دوافع اختيار المقاصد الثقافية</td></tr>
+                    <tr><td class="p-1.5 font-semibold">التبادل الاجتماعي</td><td class="p-1.5">العلاقات تقوم على تبادل المنافع المدركة</td><td class="p-1.5">العلاقة بين العاملين والمنظمة</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm mb-1.5">ج) جدول أساليب التحليل الإحصائي والبرامج</h3>
+              <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+                <table class="w-full text-xs text-right border-collapse">
+                  <thead><tr class="bg-[var(--background)] border-b border-[var(--border)]"><th class="p-2">الغرض</th><th class="p-2">الأسلوب الإحصائي</th><th class="p-2">البرنامج</th></tr></thead>
+                  <tbody>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5">وصف العينة والمتغيرات</td><td class="p-1.5">التكرارات والنسب، المتوسط والانحراف المعياري</td><td class="p-1.5 font-mono">SPSS</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5">الفروق بين مجموعتين أو أكثر</td><td class="p-1.5">اختبار (ت) t-test، تحليل التباين ANOVA</td><td class="p-1.5 font-mono">SPSS</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5">العلاقة بين متغيرين</td><td class="p-1.5">معامل ارتباط بيرسون أو سبيرمان</td><td class="p-1.5 font-mono">SPSS</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5">التأثير</td><td class="p-1.5">الانحدار الخطي البسيط والمتعدد</td><td class="p-1.5 font-mono">SPSS</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1.5">نموذج معقد ومتغير وسيط</td><td class="p-1.5">المعادلات البنائية (CB-SEM / PLS-SEM)</td><td class="p-1.5 font-mono">AMOS / SmartPLS</td></tr>
+                    <tr><td class="p-1.5">تحليل البيانات النوعية</td><td class="p-1.5">التحليل الموضوعي Thematic Analysis</td><td class="p-1.5 font-mono">NVivo / يدويًا</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm mb-1.5">د) جدول Krejcie &amp; Morgan كاملًا (من 3.pptx شريحة 30)</h3>
+              <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+                <table class="w-full text-xs text-center border-collapse font-mono">
+                  <thead><tr class="bg-[var(--background)] border-b border-[var(--border)]"><th class="p-1.5 font-sans">المجتمع</th><th class="p-1.5 font-sans">العينة</th><th class="p-1.5 font-sans border-r border-[var(--border)]">المجتمع</th><th class="p-1.5 font-sans">العينة</th></tr></thead>
+                  <tbody>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1">10</td><td class="p-1 font-bold">10</td><td class="p-1 border-r border-[var(--border)]">550</td><td class="p-1 font-bold">226</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1">30</td><td class="p-1 font-bold">28</td><td class="p-1 border-r border-[var(--border)]">650</td><td class="p-1 font-bold">242</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1">70</td><td class="p-1 font-bold">59</td><td class="p-1 border-r border-[var(--border)]">900</td><td class="p-1 font-bold">269</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1">110</td><td class="p-1 font-bold">86</td><td class="p-1 border-r border-[var(--border)]">1,100</td><td class="p-1 font-bold">285</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1">170</td><td class="p-1 font-bold">118</td><td class="p-1 border-r border-[var(--border)]">2,000</td><td class="p-1 font-bold">322</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1">210</td><td class="p-1 font-bold">136</td><td class="p-1 border-r border-[var(--border)]">6,000</td><td class="p-1 font-bold">361</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1">250</td><td class="p-1 font-bold">152</td><td class="p-1 border-r border-[var(--border)]">15,000</td><td class="p-1 font-bold">375</td></tr>
+                    <tr class="border-b border-[var(--border)]"><td class="p-1">360</td><td class="p-1 font-bold">186</td><td class="p-1 border-r border-[var(--border)]">75,000</td><td class="p-1 font-bold">382</td></tr>
+                    <tr><td class="p-1">420</td><td class="p-1 font-bold">201</td><td class="p-1 border-r border-[var(--border)]">1,000,000</td><td class="p-1 font-bold">384</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `, false)}
+
+        ${section('6) مدرّب مسائل العينات التفاعلي (أرقام متغيرة لا نهائية)', 'تطبيق عملي', `
+          <div class="space-y-3">
+            <p class="text-xs text-[var(--muted-foreground)]">اتمرّني على مسائل العينة المنتظمة والطبقية بأرقام مختلفة كل مرة لحد ما تحلي أي مسألة في الامتحان في 5 ثواني:</p>
+            <div id="mathDrillBox" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3"></div>
+            <button id="newMathBtn" class="text-xs font-semibold px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">🔄 مسألة بأرقام جديدة</button>
+          </div>
+        `, true)}
+      `;
+
+      // Wire interactive math drill
+      const renderMathDrill = () => {
+        const box = document.getElementById('mathDrillBox');
+        if (!box) return;
+        const isSys = Math.random() < 0.5;
+        if (isSys) {
+          const k = [3, 4, 5, 6, 8, 10][Math.floor(Math.random() * 6)];
+          const n = [10, 12, 15, 20][Math.floor(Math.random() * 4)];
+          const N = k * n;
+          const r = 1 + Math.floor(Math.random() * k);
+          const seq = [r, r + k, r + 2 * k, r + 3 * k];
+          box.innerHTML = `
+            <div class="text-xs font-semibold text-[var(--primary)]">مسألة عينة منتظمة</div>
+            <div class="text-sm font-bold">مجتمع مكوّن من <code>${N}</code> فردًا، المطلوب اختيار عينة منتظمة حجمها <code>${n}</code> فردًا. لو كان أول رقم عشوائي هو <code>${r}</code>:</div>
+            <div class="text-xs sm:text-sm">1) ما طول فترة الاختيار؟ &nbsp; 2) ما تسلسل العنصر الثالث في العينة؟</div>
+            <div class="flex flex-wrap gap-2 items-center">
+              <input id="mAns1" type="number" placeholder="طول الفترة" class="w-28 text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)]" />
+              <input id="mAns2" type="number" placeholder="العنصر الثالث" class="w-28 text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)]" />
+              <button id="mCheck" class="text-xs font-semibold px-3 py-1.5 rounded-lg badge-info">تحقق</button>
+            </div>
+            <div id="mFb" class="hidden text-xs p-2 rounded-lg"></div>`;
+          document.getElementById('mCheck').onclick = () => {
+            const a1 = Number(document.getElementById('mAns1').value);
+            const a2 = Number(document.getElementById('mAns2').value);
+            const ok = a1 === k && a2 === seq[2];
+            const fb = document.getElementById('mFb');
+            fb.classList.remove('hidden');
+            fb.className = `text-xs p-2 rounded-lg ${ok ? 'badge-ok' : 'badge-err'}`;
+            fb.textContent = `${ok ? '✓ ممتازة! ' : '✗ '}طول الفترة = ${N} ÷ ${n} = ${k} | التسلسل: ${seq.join('، ')} ← العنصر الثالث = ${seq[2]}.`;
+          };
+        } else {
+          const mult = [100, 200, 500, 1000][Math.floor(Math.random() * 4)];
+          const p1 = [10, 20, 25][Math.floor(Math.random() * 3)];
+          const p2 = [30, 40][Math.floor(Math.random() * 2)];
+          const p3 = 100 - p1 - p2;
+          const totalPop = 100 * mult;
+          const sSize = [100, 200, 300, 400, 500][Math.floor(Math.random() * 5)];
+          const ans1 = Math.round((p1 / 100) * sSize);
+          const ans2 = Math.round((p2 / 100) * sSize);
+          const ans3 = Math.round((p3 / 100) * sSize);
+          box.innerHTML = `
+            <div class="text-xs font-semibold text-[var(--primary)]">مسألة عينة طبقية بالتوزيع النسبي</div>
+            <div class="text-sm font-bold">مجتمع إجماليه <code>${totalPop}</code> مقسم لثلاث طبقات: أ (<code>${p1 * mult}</code>)، ب (<code>${p2 * mult}</code>)، ج (<code>${p3 * mult}</code>). المطلوب عينة طبقية حجمها <code>${sSize}</code>:</div>
+            <div class="text-xs sm:text-sm">كم عدد الأفراد المختار من الطبقة <strong>(ب)</strong>؟</div>
+            <div class="flex flex-wrap gap-2 items-center">
+              <input id="mAnsB" type="number" placeholder="نصيب الطبقة ب" class="w-36 text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)]" />
+              <button id="mCheck" class="text-xs font-semibold px-3 py-1.5 rounded-lg badge-info">تحقق</button>
+            </div>
+            <div id="mFb" class="hidden text-xs p-2 rounded-lg"></div>`;
+          document.getElementById('mCheck').onclick = () => {
+            const ab = Number(document.getElementById('mAnsB').value);
+            const ok = ab === ans2;
+            const fb = document.getElementById('mFb');
+            fb.classList.remove('hidden');
+            fb.className = `text-xs p-2 rounded-lg ${ok ? 'badge-ok' : 'badge-err'}`;
+            fb.textContent = `${ok ? '✓ إجابة صحيحة! ' : '✗ '}النسب: أ=${p1}%، ب=${p2}%، ج=${p3}% ← نصيب العينة (${sSize}): أ=${ans1}، ب=${ans2}، ج=${ans3}.`;
+          };
+        }
+      };
+      const nmb = document.getElementById('newMathBtn');
+      if (nmb) nmb.onclick = renderMathDrill;
+      renderMathDrill();
+    }
+
+    // =========================================================================
+    // 7) TABS & GLOBAL ACTIONS
+    // =========================================================================
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.dataset.active = String(b.dataset.tab === name));
+      ['practice', 'mock', 'bank', 'guide'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name);
+      });
+      if (name === 'bank') renderBankList();
+      if (name === 'mock' && !mockSet) generateMockExam();
+      if (name === 'guide') renderGuide();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById('resetProgressBtn').onclick = () => {
+      if (!confirm('متأكد إنك عايز تصفّر كل تقدمك وتبدأ من الصفر؟')) return;
+      state = { mastered: {}, wrong: {}, attempts: {}, streak: 0, bestStreak: 0 };
+      saveState();
+      updateHeaderStats();
+      pickNextQuestion();
+      renderBankList();
+    };
+
+    // Keyboard shortcut: Enter for next question when answered
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && answeredCurrent && !document.getElementById('tab-practice').classList.contains('hidden')) {
+        const nb = document.getElementById('nextBtn');
+        if (nb && !nb.classList.contains('hidden')) { e.preventDefault(); nb.click(); }
+      }
+    });
+
+
+    // Standalone Light/Dark mode toggle
+    (function() {
+      const btn = document.getElementById('themeToggleBtn');
+      const KEY = 'research_exam_theme_v1';
+      let dark = false;
+      try {
+        const s = localStorage.getItem(KEY);
+        dark = s ? s === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      } catch (e) {}
+      const apply = () => {
+        document.documentElement.classList.toggle('dark', dark);
+        if (btn) btn.textContent = dark ? '☀️ الوضع الفاتح' : '🌙 الوضع الليلي';
+      };
+      apply();
+      if (btn) btn.onclick = () => {
+        dark = !dark;
+        try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
+        apply();
+      };
+    })();
+
+    // Init
+    updateHeaderStats();
+    pickNextQuestion();
+  </script>
+</body>
+</html>
